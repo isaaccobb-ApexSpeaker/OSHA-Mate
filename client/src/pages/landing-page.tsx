@@ -279,9 +279,11 @@ export default function LandingPage() {
                      <span className="font-medium">Archive Access</span>
                    </li>
                  </ul>
-                 <Button size="lg" className="w-full font-bold uppercase h-12 shadow-md">
-                   Get Started Now
-                 </Button>
+                 <Link href="/dashboard">
+                   <Button size="lg" className="w-full font-bold uppercase h-12 shadow-md">
+                     Get Started Now
+                   </Button>
+                 </Link>
                </div>
             </div>
           </div>
