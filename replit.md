@@ -1,8 +1,8 @@
-# OSHA Mates Minutes
+# OSHA Mate Minutes
 
 ## Overview
 
-OSHA Mates Minutes (oshamatesminutes.com) is a SaaS application that automatically generates OSHA-compliant safety meeting minutes for local home-service contractors (HVAC, roofers, landscapers). The application provides a "set-and-forget" solution where contractors subscribe and receive weekly safety meeting PDFs delivered via email every Monday.
+OSHA Mate Minutes (oshamateminutes.com) is a SaaS application that automatically generates OSHA-compliant safety meeting minutes for local home-service contractors (HVAC, roofers, landscapers). The application provides a "set-and-forget" solution where contractors subscribe and receive weekly safety meeting PDFs delivered via email every Monday.
 
 ## User Preferences
 
