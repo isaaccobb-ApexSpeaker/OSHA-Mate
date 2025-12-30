@@ -10,6 +10,9 @@ export const users = pgTable("users", {
   companyName: text("company_name"),
   stripeCustomerId: text("stripe_customer_id"),
   stripeSubscriptionId: text("stripe_subscription_id"),
+  emailVerified: timestamp("email_verified"),
+  verificationToken: text("verification_token"),
+  verificationTokenExpires: timestamp("verification_token_expires"),
   createdAt: timestamp("created_at").notNull().default(sql`now()`),
 });
 

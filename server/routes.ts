@@ -2,8 +2,10 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { stripeService } from "./stripeService";
+import { sendVerificationEmail, sendWelcomeEmail } from "./emailClient";
 import passport from "passport";
 import bcrypt from "bcryptjs";
+import crypto from "crypto";
 import { insertUserSchema } from "@shared/schema";
 import { fromZodError } from "zod-validation-error";
 
@@ -44,14 +46,30 @@ export async function registerRoutes(
         companyName,
       });
 
+      // Generate verification token
+      const verificationToken = crypto.randomBytes(32).toString('hex');
+      const tokenExpires = new Date();
+      tokenExpires.setHours(tokenExpires.getHours() + 24);
+      await storage.setVerificationToken(user.id, verificationToken, tokenExpires);
+
+      // Send verification email
+      const baseUrl = `${req.protocol}://${req.get('host')}`;
+      try {
+        await sendVerificationEmail(email, verificationToken, baseUrl);
+      } catch (emailError) {
+        console.error('Failed to send verification email:', emailError);
+      }
+
       req.login(user, (err) => {
         if (err) return next(err);
         res.json({ 
           user: { 
             id: user.id, 
             email: user.email, 
-            companyName: user.companyName 
-          } 
+            companyName: user.companyName,
+            emailVerified: user.emailVerified
+          },
+          message: 'Please check your email to verify your account'
         });
       });
     } catch (error: any) {
@@ -94,8 +112,68 @@ export async function registerRoutes(
         companyName: user.companyName,
         stripeCustomerId: user.stripeCustomerId,
         stripeSubscriptionId: user.stripeSubscriptionId,
+        emailVerified: user.emailVerified,
       } 
     });
+  });
+
+  // Verify email
+  app.get('/api/auth/verify-email', async (req, res) => {
+    try {
+      const { token } = req.query;
+      
+      if (!token || typeof token !== 'string') {
+        return res.status(400).json({ error: 'Invalid verification token' });
+      }
+
+      const user = await storage.getUserByVerificationToken(token);
+      
+      if (!user) {
+        return res.status(400).json({ error: 'Invalid or expired verification token' });
+      }
+
+      if (user.verificationTokenExpires && new Date() > user.verificationTokenExpires) {
+        return res.status(400).json({ error: 'Verification token has expired' });
+      }
+
+      await storage.verifyEmail(user.id);
+
+      // Send welcome email
+      try {
+        await sendWelcomeEmail(user.email);
+      } catch (emailError) {
+        console.error('Failed to send welcome email:', emailError);
+      }
+
+      res.json({ success: true, message: 'Email verified successfully' });
+    } catch (error: any) {
+      res.status(500).json({ error: error.message });
+    }
+  });
+
+  // Resend verification email
+  app.post('/api/auth/resend-verification', isAuthenticated, async (req: any, res) => {
+    try {
+      const user = req.user;
+
+      if (user.emailVerified) {
+        return res.status(400).json({ error: 'Email already verified' });
+      }
+
+      // Generate new verification token
+      const verificationToken = crypto.randomBytes(32).toString('hex');
+      const tokenExpires = new Date();
+      tokenExpires.setHours(tokenExpires.getHours() + 24);
+      await storage.setVerificationToken(user.id, verificationToken, tokenExpires);
+
+      // Send verification email
+      const baseUrl = `${req.protocol}://${req.get('host')}`;
+      await sendVerificationEmail(user.email, verificationToken, baseUrl);
+
+      res.json({ success: true, message: 'Verification email sent' });
+    } catch (error: any) {
+      res.status(500).json({ error: error.message });
+    }
   });
 
   // Subscription routes

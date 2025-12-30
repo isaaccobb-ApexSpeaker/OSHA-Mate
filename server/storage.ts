@@ -22,11 +22,14 @@ export interface IStorage {
   // User operations
   getUser(id: string): Promise<User | undefined>;
   getUserByEmail(email: string): Promise<User | undefined>;
+  getUserByVerificationToken(token: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
   updateUserStripeInfo(userId: string, stripeInfo: {
     stripeCustomerId?: string;
     stripeSubscriptionId?: string;
   }): Promise<User>;
+  setVerificationToken(userId: string, token: string, expires: Date): Promise<User>;
+  verifyEmail(userId: string): Promise<User>;
   
   // Subscription operations
   getSubscription(userId: string): Promise<Subscription | undefined>;
@@ -67,6 +70,28 @@ export class DatabaseStorage implements IStorage {
     stripeSubscriptionId?: string;
   }): Promise<User> {
     const [user] = await db.update(users).set(stripeInfo).where(eq(users.id, userId)).returning();
+    return user;
+  }
+
+  async getUserByVerificationToken(token: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.verificationToken, token)).limit(1);
+    return user;
+  }
+
+  async setVerificationToken(userId: string, token: string, expires: Date): Promise<User> {
+    const [user] = await db.update(users).set({
+      verificationToken: token,
+      verificationTokenExpires: expires
+    }).where(eq(users.id, userId)).returning();
+    return user;
+  }
+
+  async verifyEmail(userId: string): Promise<User> {
+    const [user] = await db.update(users).set({
+      emailVerified: new Date(),
+      verificationToken: null,
+      verificationTokenExpires: null
+    }).where(eq(users.id, userId)).returning();
     return user;
   }
 
