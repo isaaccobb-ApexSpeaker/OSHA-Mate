@@ -1,0 +1,259 @@
+import { Link } from "wouter";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Card, CardContent } from "@/components/ui/card";
+import { Shield, Mail, Clock, CheckCircle, FileText, Download, AlertTriangle } from "lucide-react";
+import { motion } from "framer-motion";
+import heroImage from "@assets/generated_images/professional_safety_meeting_minutes_pdf_on_desk_with_phone_notification.png";
+
+export default function LandingPage() {
+  const fadeIn = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
+  };
+
+  const staggerContainer = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.2
+      }
+    }
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col bg-background font-sans">
+      {/* Navigation */}
+      <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+        <div className="container mx-auto px-4 h-16 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <Shield className="h-6 w-6 text-primary" />
+            <span className="text-xl font-heading font-bold uppercase tracking-tight">SafetyBot</span>
+          </div>
+          <nav className="hidden md:flex items-center gap-6">
+            <a href="#how-it-works" className="text-sm font-medium hover:text-primary transition-colors">How it Works</a>
+            <a href="#pricing" className="text-sm font-medium hover:text-primary transition-colors">Pricing</a>
+            <Button size="sm" className="font-bold uppercase tracking-wide">Get Started</Button>
+          </nav>
+        </div>
+      </header>
+
+      <main className="flex-1">
+        {/* Hero Section */}
+        <section className="py-20 md:py-32 overflow-hidden bg-slate-50 dark:bg-slate-900 border-b">
+          <div className="container mx-auto px-4">
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              <motion.div 
+                initial="hidden"
+                animate="visible"
+                variants={fadeIn}
+                className="max-w-2xl"
+              >
+                <div className="inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-sm font-medium text-primary mb-6">
+                  <span className="flex h-2 w-2 rounded-full bg-primary mr-2"></span>
+                  OSHA Compliant Safety Minutes
+                </div>
+                <h1 className="text-4xl md:text-6xl font-heading font-bold leading-tight mb-6">
+                  Weekly Safety Minutes. <br />
+                  <span className="text-primary">Zero Effort.</span>
+                </h1>
+                <p className="text-xl text-muted-foreground mb-8 leading-relaxed max-w-lg">
+                  Stop overpaying for bloated SaaS. Get a legally compliant, 1-page safety meeting PDF emailed to you every Monday morning at 6 AM.
+                </p>
+                
+                <div className="flex flex-col sm:flex-row gap-4 max-w-md">
+                  <Input placeholder="Enter your email" type="email" className="h-12 text-lg" />
+                  <Button size="lg" className="h-12 px-8 text-lg font-bold uppercase">Start Free Trial</Button>
+                </div>
+                <p className="mt-4 text-sm text-muted-foreground flex items-center gap-2">
+                  <CheckCircle className="h-4 w-4 text-green-500" /> No credit card required
+                  <CheckCircle className="h-4 w-4 text-green-500 ml-4" /> Cancel anytime
+                </p>
+              </motion.div>
+              
+              <motion.div
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.8, delay: 0.2 }}
+                className="relative"
+              >
+                <div className="absolute -inset-4 bg-gradient-to-r from-primary/20 to-secondary/20 rounded-2xl blur-2xl opacity-50"></div>
+                <img 
+                  src={heroImage} 
+                  alt="Safety Meeting Minutes PDF Preview" 
+                  className="relative rounded-lg shadow-2xl border border-border w-full transform hover:scale-[1.01] transition-transform duration-500"
+                />
+                
+                {/* Floating Badge */}
+                <motion.div 
+                  initial={{ y: 20, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{ delay: 1, duration: 0.5 }}
+                  className="absolute -bottom-6 -left-6 bg-white dark:bg-slate-800 p-4 rounded-lg shadow-xl border border-border flex items-center gap-3"
+                >
+                  <div className="bg-green-100 dark:bg-green-900/30 p-2 rounded-full">
+                    <CheckCircle className="h-6 w-6 text-green-600" />
+                  </div>
+                  <div>
+                    <p className="font-bold text-sm">Sent Monday, 6:00 AM</p>
+                    <p className="text-xs text-muted-foreground">To: owner@constructionsite.com</p>
+                  </div>
+                </motion.div>
+              </motion.div>
+            </div>
+          </div>
+        </section>
+
+        {/* Problem vs Solution */}
+        <section className="py-24 bg-background">
+          <div className="container mx-auto px-4">
+            <div className="text-center max-w-3xl mx-auto mb-16">
+              <h2 className="text-3xl md:text-4xl font-bold mb-4">Why Contractors Switch</h2>
+              <p className="text-lg text-muted-foreground">Most safety software is built for enterprise compliance teams, not guys in the field.</p>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+              {/* The Old Way */}
+              <Card className="border-destructive/20 bg-destructive/5">
+                <CardContent className="p-8">
+                  <div className="flex items-center gap-3 mb-6">
+                    <AlertTriangle className="h-8 w-8 text-destructive" />
+                    <h3 className="text-2xl font-bold text-destructive">The "Big SaaS" Way</h3>
+                  </div>
+                  <ul className="space-y-4">
+                    <li className="flex items-start gap-3">
+                      <span className="text-destructive font-bold text-xl">✗</span>
+                      <p className="text-muted-foreground">Costs $199/month for features you never use.</p>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <span className="text-destructive font-bold text-xl">✗</span>
+                      <p className="text-muted-foreground">Requires logins, apps, and "adoption."</p>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <span className="text-destructive font-bold text-xl">✗</span>
+                      <p className="text-muted-foreground">Complex dashboards that confuse the crew.</p>
+                    </li>
+                  </ul>
+                </CardContent>
+              </Card>
+
+              {/* The SafetyBot Way */}
+              <Card className="border-primary/20 bg-primary/5 shadow-lg relative overflow-hidden">
+                <div className="absolute top-0 right-0 bg-primary text-primary-foreground text-xs font-bold px-3 py-1 rounded-bl-lg">RECOMMENDED</div>
+                <CardContent className="p-8">
+                  <div className="flex items-center gap-3 mb-6">
+                    <Shield className="h-8 w-8 text-primary" />
+                    <h3 className="text-2xl font-bold text-primary">The SafetyBot Way</h3>
+                  </div>
+                  <ul className="space-y-4">
+                    <li className="flex items-start gap-3">
+                      <span className="text-green-600 font-bold text-xl">✓</span>
+                      <p className="font-medium">Flat fee. No per-user pricing.</p>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <span className="text-green-600 font-bold text-xl">✓</span>
+                      <p className="font-medium">Zero logins. It just arrives in your inbox.</p>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <span className="text-green-600 font-bold text-xl">✓</span>
+                      <p className="font-medium">Print, sign, file. Done in 5 minutes.</p>
+                    </li>
+                  </ul>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </section>
+
+        {/* How It Works */}
+        <section id="how-it-works" className="py-24 bg-slate-50 dark:bg-slate-900 border-y">
+          <div className="container mx-auto px-4">
+            <div className="text-center mb-16">
+              <h2 className="text-3xl md:text-4xl font-bold mb-4">Set It and Forget It</h2>
+              <p className="text-lg text-muted-foreground">We handle the compliance, you handle the work.</p>
+            </div>
+
+            <motion.div 
+              className="grid md:grid-cols-3 gap-8"
+              variants={staggerContainer}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+            >
+              {[
+                { 
+                  icon: <AlertTriangle className="h-10 w-10 text-secondary" />, 
+                  title: "1. We Grab the Topic", 
+                  desc: "Our system pulls the latest relevant OSHA safety topic for your trade (HVAC, Roofing, etc.)." 
+                },
+                { 
+                  icon: <FileText className="h-10 w-10 text-primary" />, 
+                  title: "2. AI Generates Minutes", 
+                  desc: "We generate a branded, 1-page PDF with talking points and sign-off lines." 
+                },
+                { 
+                  icon: <Mail className="h-10 w-10 text-green-600" />, 
+                  title: "3. You Get an Email", 
+                  desc: "Monday at 6:00 AM, it's in your inbox. Print it out or read it from your phone." 
+                }
+              ].map((step, i) => (
+                <motion.div key={i} variants={fadeIn} className="bg-background p-8 rounded-xl shadow-sm border text-center hover:shadow-md transition-shadow">
+                  <div className="bg-slate-100 dark:bg-slate-800 w-20 h-20 mx-auto rounded-full flex items-center justify-center mb-6">
+                    {step.icon}
+                  </div>
+                  <h3 className="text-xl font-bold mb-3">{step.title}</h3>
+                  <p className="text-muted-foreground">{step.desc}</p>
+                </motion.div>
+              ))}
+            </motion.div>
+          </div>
+        </section>
+
+        {/* Pricing/CTA */}
+        <section id="pricing" className="py-24">
+          <div className="container mx-auto px-4 text-center max-w-4xl">
+            <div className="inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-sm font-medium text-primary mb-6">
+              <span className="flex h-2 w-2 rounded-full bg-primary mr-2 animate-pulse"></span>
+              Early Access
+            </div>
+            <h2 className="text-4xl md:text-5xl font-heading font-bold mb-6">Start Your Automation</h2>
+            <p className="text-xl text-muted-foreground mb-10">
+              Join 45+ local contractors who have automated their Monday mornings.
+            </p>
+
+            <div className="bg-card border p-8 md:p-12 rounded-2xl shadow-lg max-w-lg mx-auto">
+               <div className="flex justify-center items-baseline mb-2">
+                 <span className="text-5xl font-bold tracking-tight">$49</span>
+                 <span className="text-muted-foreground ml-1">/month</span>
+               </div>
+               <p className="text-sm text-muted-foreground mb-8">No per-user fees. Cancel anytime.</p>
+               
+               <Button size="lg" className="w-full text-lg h-14 font-bold uppercase mb-4">
+                 Get Started Now
+               </Button>
+               <p className="text-xs text-muted-foreground">Includes 14-day free trial. No credit card required to start.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="bg-slate-900 text-slate-300 py-12 border-t border-slate-800">
+        <div className="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-6">
+          <div className="flex items-center gap-2">
+            <Shield className="h-6 w-6 text-primary" />
+            <span className="text-xl font-heading font-bold uppercase tracking-tight text-white">SafetyBot</span>
+          </div>
+          <div className="flex gap-8 text-sm">
+            <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
+            <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
+            <a href="#" className="hover:text-white transition-colors">Contact</a>
+          </div>
+          <div className="text-sm text-slate-500">
+            © 2025 SafetyBot Automation.
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
