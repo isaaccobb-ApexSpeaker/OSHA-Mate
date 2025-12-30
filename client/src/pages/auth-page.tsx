@@ -20,9 +20,31 @@ export default function AuthPage() {
     password: "",
     companyName: "",
   });
+  const [errors, setErrors] = useState<{email?: string; password?: string}>({});
+
+  const validateForm = () => {
+    const newErrors: {email?: string; password?: string} = {};
+    
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(formData.email)) {
+      newErrors.email = "Please enter a valid email address";
+    }
+    
+    if (!isLogin && formData.password.length < 8) {
+      newErrors.password = "Password must be at least 8 characters";
+    }
+    
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    
+    if (!validateForm()) {
+      return;
+    }
+    
     setLoading(true);
 
     try {
@@ -86,10 +108,15 @@ export default function AuthPage() {
                 placeholder="you@company.com"
                 required
                 value={formData.email}
-                onChange={(e) =>
-                  setFormData({ ...formData, email: e.target.value })
-                }
+                onChange={(e) => {
+                  setFormData({ ...formData, email: e.target.value });
+                  if (errors.email) setErrors({ ...errors, email: undefined });
+                }}
+                className={errors.email ? "border-destructive" : ""}
               />
+              {errors.email && (
+                <p className="text-sm text-destructive">{errors.email}</p>
+              )}
             </div>
             <div className="space-y-2">
               <Label htmlFor="password">Password</Label>
@@ -100,10 +127,18 @@ export default function AuthPage() {
                 placeholder="••••••••"
                 required
                 value={formData.password}
-                onChange={(e) =>
-                  setFormData({ ...formData, password: e.target.value })
-                }
+                onChange={(e) => {
+                  setFormData({ ...formData, password: e.target.value });
+                  if (errors.password) setErrors({ ...errors, password: undefined });
+                }}
+                className={errors.password ? "border-destructive" : ""}
               />
+              {errors.password && (
+                <p className="text-sm text-destructive">{errors.password}</p>
+              )}
+              {!isLogin && !errors.password && (
+                <p className="text-xs text-muted-foreground">Must be at least 8 characters</p>
+              )}
             </div>
 
             <Button

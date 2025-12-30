@@ -44,6 +44,9 @@ export const insertUserSchema = createInsertSchema(users).pick({
   email: true,
   password: true,
   companyName: true,
+}).extend({
+  email: z.string().email("Please enter a valid email address"),
+  password: z.string().min(8, "Password must be at least 8 characters"),
 });
 
 export const insertSubscriptionSchema = createInsertSchema(subscriptions).omit({
