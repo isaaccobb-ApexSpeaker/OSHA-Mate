@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { useLocation, Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Shield, CreditCard, CheckCircle, Clock, FileText, Settings, LogOut, Loader2 } from "lucide-react";
+import { CreditCard, CheckCircle, Clock, FileText, Settings, LogOut, Loader2 } from "lucide-react";
+import logoImage from "@assets/generated_images/oshamate_safety_compliance_logo.png";
 import { getMe, logout, getSubscription, getProducts, createCheckout } from "@/lib/api";
 import { useToast } from "@/hooks/use-toast";
 
@@ -94,8 +95,8 @@ export default function Dashboard() {
       <aside className="w-full md:w-64 bg-white dark:bg-slate-800 border-r border-border min-h-screen flex flex-col">
         <div className="p-6 border-b border-border">
           <div className="flex items-center gap-2">
-            <Shield className="h-6 w-6 text-primary" />
-            <span className="text-xl font-heading font-bold uppercase tracking-tight">SafetyBot</span>
+            <img src={logoImage} alt="OSHAMate Logo" className="h-8 w-8" />
+            <span className="text-xl font-heading font-bold uppercase tracking-tight">OSHAMate</span>
           </div>
         </div>
         

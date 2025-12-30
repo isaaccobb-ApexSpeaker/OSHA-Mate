@@ -2,9 +2,10 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
-import { Shield, Mail, Clock, CheckCircle, FileText, Download, AlertTriangle } from "lucide-react";
+import { Mail, Clock, CheckCircle, FileText, Download, AlertTriangle } from "lucide-react";
 import { motion } from "framer-motion";
 import heroImage from "@assets/generated_images/professional_safety_meeting_minutes_pdf_on_desk_with_phone_notification.png";
+import logoImage from "@assets/generated_images/oshamate_safety_compliance_logo.png";
 
 export default function LandingPage() {
   const fadeIn = {
@@ -28,8 +29,8 @@ export default function LandingPage() {
       <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Shield className="h-6 w-6 text-primary" />
-            <span className="text-xl font-heading font-bold uppercase tracking-tight">SafetyBot</span>
+            <img src={logoImage} alt="OSHAMate Logo" className="h-10 w-10" />
+            <span className="text-xl font-heading font-bold uppercase tracking-tight">OSHAMate</span>
           </div>
           <nav className="hidden md:flex items-center gap-6">
             <a href="#how-it-works" className="text-sm font-medium hover:text-primary transition-colors">How it Works</a>
@@ -141,13 +142,13 @@ export default function LandingPage() {
                 </CardContent>
               </Card>
 
-              {/* The SafetyBot Way */}
+              {/* The OSHAMate Way */}
               <Card className="border-primary/20 bg-primary/5 shadow-lg relative overflow-hidden">
                 <div className="absolute top-0 right-0 bg-primary text-primary-foreground text-xs font-bold px-3 py-1 rounded-bl-lg">RECOMMENDED</div>
                 <CardContent className="p-8">
                   <div className="flex items-center gap-3 mb-6">
-                    <Shield className="h-8 w-8 text-primary" />
-                    <h3 className="text-2xl font-bold text-primary">The SafetyBot Way</h3>
+                    <img src={logoImage} alt="OSHAMate" className="h-8 w-8" />
+                    <h3 className="text-2xl font-bold text-primary">The OSHAMate Way</h3>
                   </div>
                   <ul className="space-y-4">
                     <li className="flex items-start gap-3">
@@ -296,8 +297,8 @@ export default function LandingPage() {
       <footer className="bg-slate-900 text-slate-300 py-12 border-t border-slate-800">
         <div className="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="flex items-center gap-2">
-            <Shield className="h-6 w-6 text-primary" />
-            <span className="text-xl font-heading font-bold uppercase tracking-tight text-white">SafetyBot</span>
+            <img src={logoImage} alt="OSHAMate Logo" className="h-8 w-8" />
+            <span className="text-xl font-heading font-bold uppercase tracking-tight text-white">OSHAMate</span>
           </div>
           <div className="flex gap-8 text-sm">
             <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
@@ -305,7 +306,7 @@ export default function LandingPage() {
             <a href="#" className="hover:text-white transition-colors">Contact</a>
           </div>
           <div className="text-sm text-slate-500">
-            © 2025 SafetyBot Automation.
+            © 2025 OSHAMate.
           </div>
         </div>
       </footer>

@@ -4,7 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Shield, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
+import logoImage from "@assets/generated_images/oshamate_safety_compliance_logo.png";
 import { signup, login } from "@/lib/api";
 import { useToast } from "@/hooks/use-toast";
 
@@ -49,9 +50,7 @@ export default function AuthPage() {
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
           <div className="flex justify-center mb-4">
-            <div className="bg-primary/10 p-3 rounded-full">
-              <Shield className="h-8 w-8 text-primary" />
-            </div>
+            <img src={logoImage} alt="OSHAMate Logo" className="h-16 w-16" />
           </div>
           <CardTitle className="text-2xl">
             {isLogin ? "Welcome Back" : "Get Started"}
