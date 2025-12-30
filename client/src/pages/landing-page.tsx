@@ -5,7 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Mail, Clock, CheckCircle, FileText, Download, AlertTriangle } from "lucide-react";
 import { motion } from "framer-motion";
 import heroImage from "@assets/generated_images/professional_safety_meeting_minutes_pdf_on_desk_with_phone_notification.png";
-import logoImage from "@assets/generated_images/oshamate_safety_compliance_logo.png";
+import logoImage from "@assets/3416FCD8-9100-4575-8C62-54DAB94F5BC2_1767122133571.png";
 import hvacImage from "@assets/stock_images/hvac_contractor_tech_b1df40d1.jpg";
 import rooferImage from "@assets/stock_images/roofer_construction__57041746.jpg";
 import landscaperImage from "@assets/stock_images/landscaper_gardener__773bd2ca.jpg";
@@ -31,9 +31,8 @@ export default function LandingPage() {
       {/* Navigation */}
       <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <img src={logoImage} alt="OSHAMate Logo" className="h-10 w-10" />
-            <span className="text-xl font-heading font-bold uppercase tracking-tight">OSHAMate</span>
+          <div className="flex items-center">
+            <img src={logoImage} alt="OSHA Mate Notes" className="h-12" />
           </div>
           <nav className="hidden md:flex items-center gap-6">
             <a href="#how-it-works" className="text-sm font-medium hover:text-primary transition-colors">How it Works</a>
@@ -150,8 +149,7 @@ export default function LandingPage() {
                 <div className="absolute top-0 right-0 bg-primary text-primary-foreground text-xs font-bold px-3 py-1 rounded-bl-lg">RECOMMENDED</div>
                 <CardContent className="p-8">
                   <div className="flex items-center gap-3 mb-6">
-                    <img src={logoImage} alt="OSHAMate" className="h-8 w-8" />
-                    <h3 className="text-2xl font-bold text-primary">The OSHAMate Way</h3>
+                    <h3 className="text-2xl font-bold text-primary">The OSHA Mate Way</h3>
                   </div>
                   <ul className="space-y-4">
                     <li className="flex items-start gap-3">
@@ -371,9 +369,8 @@ export default function LandingPage() {
 
       <footer className="bg-slate-900 text-slate-300 py-12 border-t border-slate-800">
         <div className="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-6">
-          <div className="flex items-center gap-2">
-            <img src={logoImage} alt="OSHAMate Logo" className="h-8 w-8" />
-            <span className="text-xl font-heading font-bold uppercase tracking-tight text-white">OSHAMate</span>
+          <div className="flex items-center">
+            <img src={logoImage} alt="OSHA Mate Notes" className="h-10" />
           </div>
           <div className="flex gap-8 text-sm">
             <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>

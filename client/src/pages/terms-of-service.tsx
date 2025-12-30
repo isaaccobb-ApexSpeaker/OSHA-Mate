@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import logoImage from "@assets/generated_images/oshamate_safety_compliance_logo.png";
+import logoImage from "@assets/3416FCD8-9100-4575-8C62-54DAB94F5BC2_1767122133571.png";
 
 export default function TermsOfService() {
   return (
@@ -7,9 +7,8 @@ export default function TermsOfService() {
       <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           <Link href="/">
-            <div className="flex items-center gap-2 cursor-pointer">
-              <img src={logoImage} alt="OSHAMate Logo" className="h-10 w-10" />
-              <span className="text-xl font-heading font-bold uppercase tracking-tight">OSHAMate</span>
+            <div className="flex items-center cursor-pointer">
+              <img src={logoImage} alt="OSHA Mate Notes" className="h-10" />
             </div>
           </Link>
         </div>

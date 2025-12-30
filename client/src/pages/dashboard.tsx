@@ -3,7 +3,7 @@ import { useLocation, Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { CreditCard, CheckCircle, Clock, FileText, Settings, LogOut, Loader2 } from "lucide-react";
-import logoImage from "@assets/generated_images/oshamate_safety_compliance_logo.png";
+import logoImage from "@assets/3416FCD8-9100-4575-8C62-54DAB94F5BC2_1767122133571.png";
 import { getMe, logout, getSubscription, getProducts, createCheckout } from "@/lib/api";
 import { useToast } from "@/hooks/use-toast";
 
@@ -94,9 +94,8 @@ export default function Dashboard() {
       {/* Sidebar */}
       <aside className="w-full md:w-64 bg-white dark:bg-slate-800 border-r border-border min-h-screen flex flex-col">
         <div className="p-6 border-b border-border">
-          <div className="flex items-center gap-2">
-            <img src={logoImage} alt="OSHAMate Logo" className="h-8 w-8" />
-            <span className="text-xl font-heading font-bold uppercase tracking-tight">OSHAMate</span>
+          <div className="flex items-center">
+            <img src={logoImage} alt="OSHA Mate Notes" className="h-10" />
           </div>
         </div>
         
