@@ -301,9 +301,9 @@ export default function LandingPage() {
             <span className="text-xl font-heading font-bold uppercase tracking-tight text-white">OSHAMate</span>
           </div>
           <div className="flex gap-8 text-sm">
-            <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
-            <a href="#" className="hover:text-white transition-colors">Contact</a>
+            <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
+            <a href="mailto:support@oshamate.com" className="hover:text-white transition-colors">Contact</a>
           </div>
           <div className="text-sm text-slate-500">
             © 2025 OSHAMate.
