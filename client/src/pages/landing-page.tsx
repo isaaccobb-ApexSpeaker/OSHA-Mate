@@ -375,10 +375,10 @@ export default function LandingPage() {
           <div className="flex gap-8 text-sm">
             <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
-            <a href="mailto:support@oshamate.com" className="hover:text-white transition-colors">Contact</a>
+            <a href="mailto:support@oshamatesminutes.com" className="hover:text-white transition-colors">Contact</a>
           </div>
           <div className="text-sm text-slate-500">
-            © 2025 OSHAMate.
+            © 2025 OSHA Mates Minutes.
           </div>
         </div>
       </footer>

@@ -22,14 +22,14 @@ export default function TermsOfService() {
           <section>
             <h2 className="text-2xl font-bold mb-4">1. Acceptance of Terms</h2>
             <p className="text-muted-foreground leading-relaxed">
-              By accessing or using OSHAMate's safety meeting minutes automation service ("Service"), you agree to be bound by these Terms of Service ("Terms"). If you disagree with any part of these terms, you may not access the Service.
+              By accessing or using OSHA Mates Minutes's safety meeting minutes automation service ("Service"), you agree to be bound by these Terms of Service ("Terms"). If you disagree with any part of these terms, you may not access the Service.
             </p>
           </section>
 
           <section>
             <h2 className="text-2xl font-bold mb-4">2. Description of Service</h2>
             <p className="text-muted-foreground leading-relaxed">
-              OSHAMate provides an automated safety meeting minutes generation and delivery service for contractors and businesses. The Service includes:
+              OSHA Mates Minutes provides an automated safety meeting minutes generation and delivery service for contractors and businesses. The Service includes:
             </p>
             <ul className="list-disc pl-6 mt-4 space-y-2 text-muted-foreground">
               <li>Weekly generation of OSHA-compliant safety meeting minutes in PDF format</li>
@@ -49,7 +49,7 @@ export default function TermsOfService() {
           <section>
             <h2 className="text-2xl font-bold mb-4">4. Subscription and Payment</h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              OSHAMate offers subscription-based pricing plans:
+              OSHA Mates Minutes offers subscription-based pricing plans:
             </p>
             <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
               <li><strong>Single Site Plan:</strong> $99/month - Includes weekly PDF delivery to 1 email recipient</li>
@@ -63,7 +63,7 @@ export default function TermsOfService() {
           <section>
             <h2 className="text-2xl font-bold mb-4">5. Refund Policy</h2>
             <p className="text-muted-foreground leading-relaxed">
-              If you are not satisfied with the Service, you may request a refund within 30 days of your initial payment. After the 30-day period, refunds are provided at our discretion on a prorated basis. To request a refund, contact us at support@oshamate.com.
+              If you are not satisfied with the Service, you may request a refund within 30 days of your initial payment. After the 30-day period, refunds are provided at our discretion on a prorated basis. To request a refund, contact us at support@oshamatesminutes.com.
             </p>
           </section>
 
@@ -85,28 +85,28 @@ export default function TermsOfService() {
           <section>
             <h2 className="text-2xl font-bold mb-4">7. Intellectual Property</h2>
             <p className="text-muted-foreground leading-relaxed">
-              The Service, including all content, features, and functionality, is owned by OSHAMate and is protected by copyright, trademark, and other intellectual property laws. You are granted a limited, non-exclusive, non-transferable license to use the Service for your internal business purposes only.
+              The Service, including all content, features, and functionality, is owned by OSHA Mates Minutes and is protected by copyright, trademark, and other intellectual property laws. You are granted a limited, non-exclusive, non-transferable license to use the Service for your internal business purposes only.
             </p>
           </section>
 
           <section>
             <h2 className="text-2xl font-bold mb-4">8. Disclaimer of Warranties</h2>
             <p className="text-muted-foreground leading-relaxed">
-              THE SERVICE IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED. OSHAMate does not warrant that the Service will be uninterrupted, error-free, or completely secure. While we strive to provide accurate safety information, the generated minutes are intended as a starting point and should be reviewed by qualified safety personnel.
+              THE SERVICE IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED. OSHA Mates Minutes does not warrant that the Service will be uninterrupted, error-free, or completely secure. While we strive to provide accurate safety information, the generated minutes are intended as a starting point and should be reviewed by qualified safety personnel.
             </p>
           </section>
 
           <section>
             <h2 className="text-2xl font-bold mb-4">9. Limitation of Liability</h2>
             <p className="text-muted-foreground leading-relaxed">
-              TO THE MAXIMUM EXTENT PERMITTED BY LAW, OSHAMate SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, INCLUDING LOSS OF PROFITS, DATA, OR BUSINESS OPPORTUNITIES. Our total liability shall not exceed the amount paid by you to OSHAMate in the twelve (12) months preceding the claim.
+              TO THE MAXIMUM EXTENT PERMITTED BY LAW, OSHA Mates Minutes SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, INCLUDING LOSS OF PROFITS, DATA, OR BUSINESS OPPORTUNITIES. Our total liability shall not exceed the amount paid by you to OSHA Mates Minutes in the twelve (12) months preceding the claim.
             </p>
           </section>
 
           <section>
             <h2 className="text-2xl font-bold mb-4">10. Indemnification</h2>
             <p className="text-muted-foreground leading-relaxed">
-              You agree to indemnify and hold harmless OSHAMate, its officers, directors, employees, and agents from any claims, damages, losses, or expenses arising from your use of the Service or violation of these Terms.
+              You agree to indemnify and hold harmless OSHA Mates Minutes, its officers, directors, employees, and agents from any claims, damages, losses, or expenses arising from your use of the Service or violation of these Terms.
             </p>
           </section>
 
@@ -137,8 +137,8 @@ export default function TermsOfService() {
               If you have any questions about these Terms, please contact us at:
             </p>
             <p className="text-muted-foreground mt-4">
-              <strong>Email:</strong> support@oshamate.com<br />
-              <strong>Address:</strong> OSHAMate, LLC
+              <strong>Email:</strong> support@oshamatesminutes.com<br />
+              <strong>Address:</strong> OSHA Mates Minutes, LLC
             </p>
           </section>
         </div>
