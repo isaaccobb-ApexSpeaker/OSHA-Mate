@@ -44,11 +44,18 @@ async function initStripe() {
     const stripeSync = await getStripeSync();
 
     log('Setting up managed webhook...', 'stripe');
-    const webhookBaseUrl = `https://${process.env.REPLIT_DOMAINS?.split(',')[0]}`;
-    const { webhook } = await stripeSync.findOrCreateManagedWebhook(
-      `${webhookBaseUrl}/api/stripe/webhook`
-    );
-    log(`Webhook configured: ${webhook.url}`, 'stripe');
+    const replitDomain = process.env.REPLIT_DOMAINS?.split(',')[0] || process.env.REPL_SLUG;
+    if (replitDomain) {
+      const webhookBaseUrl = `https://${replitDomain}`;
+      const result = await stripeSync.findOrCreateManagedWebhook(
+        `${webhookBaseUrl}/api/stripe/webhook`
+      );
+      if (result && result.webhook) {
+        log(`Webhook configured: ${result.webhook.url}`, 'stripe');
+      }
+    } else {
+      log('Skipping webhook setup (no REPLIT_DOMAINS)', 'stripe');
+    }
 
     log('Syncing Stripe data...', 'stripe');
     stripeSync.syncBackfill()

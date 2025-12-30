@@ -63,8 +63,11 @@ export default function LandingPage() {
                 </p>
                 
                 <div className="flex flex-col sm:flex-row gap-4 max-w-md">
-                  <Input placeholder="Enter your email" type="email" className="h-12 text-lg" />
-                  <Button size="lg" className="h-12 px-8 text-lg font-bold uppercase">Start Free Trial</Button>
+                  <Link href="/auth" className="w-full">
+                    <Button size="lg" className="h-12 px-8 text-lg font-bold uppercase w-full" data-testid="button-get-started-hero">
+                      Start Free Trial
+                    </Button>
+                  </Link>
                 </div>
                 <p className="mt-4 text-sm text-muted-foreground flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-green-500" /> No credit card required
@@ -279,8 +282,8 @@ export default function LandingPage() {
                      <span className="font-medium">Archive Access</span>
                    </li>
                  </ul>
-                 <Link href="/dashboard">
-                   <Button size="lg" className="w-full font-bold uppercase h-12 shadow-md">
+                 <Link href="/auth">
+                   <Button size="lg" className="w-full font-bold uppercase h-12 shadow-md" data-testid="button-get-started-pricing">
                      Get Started Now
                    </Button>
                  </Link>

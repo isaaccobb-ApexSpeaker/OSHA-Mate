@@ -1,11 +1,93 @@
-import { Link } from "wouter";
+import { useEffect, useState } from "react";
+import { useLocation, Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Shield, CreditCard, CheckCircle, Clock, AlertTriangle, FileText, Settings, LogOut } from "lucide-react";
+import { Shield, CreditCard, CheckCircle, Clock, FileText, Settings, LogOut, Loader2 } from "lucide-react";
+import { getMe, logout, getSubscription, getProducts, createCheckout } from "@/lib/api";
+import { useToast } from "@/hooks/use-toast";
 
 export default function Dashboard() {
+  const [, setLocation] = useLocation();
+  const [user, setUser] = useState<any>(null);
+  const [subscription, setSubscription] = useState<any>(null);
+  const [products, setProducts] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [checkingOut, setCheckingOut] = useState(false);
+  const { toast } = useToast();
+
+  useEffect(() => {
+    loadData();
+  }, []);
+
+  const loadData = async () => {
+    try {
+      const [userData, subData, productsData] = await Promise.all([
+        getMe(),
+        getSubscription(),
+        getProducts(),
+      ]);
+
+      setUser(userData.user);
+      setSubscription(subData);
+      setProducts(productsData.data || []);
+    } catch (error: any) {
+      if (error.message.includes('Not authenticated')) {
+        setLocation('/auth');
+      } else {
+        toast({
+          title: "Error loading data",
+          description: error.message,
+          variant: "destructive",
+        });
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleLogout = async () => {
+    try {
+      await logout();
+      setLocation('/');
+    } catch (error: any) {
+      toast({
+        title: "Error",
+        description: error.message,
+        variant: "destructive",
+      });
+    }
+  };
+
+  const handleUpgrade = async (priceId: string, planType: string) => {
+    setCheckingOut(true);
+    try {
+      const { url } = await createCheckout(priceId, planType);
+      window.location.href = url;
+    } catch (error: any) {
+      toast({
+        title: "Error",
+        description: error.message,
+        variant: "destructive",
+      });
+      setCheckingOut(false);
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+      </div>
+    );
+  }
+
+  const multiCrewProduct = products.find(p => p.metadata?.planType === 'multi-crew');
+  const multiCrewPrice = multiCrewProduct?.prices?.[0];
+
+  const daysRemaining = subscription?.subscription?.trialEndsAt 
+    ? Math.max(0, Math.ceil((new Date(subscription.subscription.trialEndsAt).getTime() - Date.now()) / (1000 * 60 * 60 * 24)))
+    : 14;
+
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 flex flex-col md:flex-row">
       {/* Sidebar */}
@@ -33,7 +115,12 @@ export default function Dashboard() {
         </nav>
 
         <div className="p-4 border-t border-border">
-          <Button variant="outline" className="w-full justify-start text-destructive hover:text-destructive">
+          <Button 
+            variant="outline" 
+            className="w-full justify-start text-destructive hover:text-destructive"
+            onClick={handleLogout}
+            data-testid="button-logout"
+          >
             <LogOut className="mr-2 h-4 w-4" /> Sign Out
           </Button>
         </div>
@@ -49,66 +136,68 @@ export default function Dashboard() {
           </header>
 
           {/* Trial Status Banner */}
-          <div className="bg-orange-50 dark:bg-orange-900/20 border border-orange-200 dark:border-orange-800 rounded-lg p-4 mb-8 flex items-start gap-4">
-            <Clock className="h-6 w-6 text-orange-600 mt-1" />
-            <div className="flex-1">
-              <h3 className="font-bold text-orange-800 dark:text-orange-200">Trial Active: 13 Days Remaining</h3>
-              <p className="text-sm text-orange-700 dark:text-orange-300 mb-3">
-                Your free trial ends on Jan 14, 2025. Add a payment method to ensure your Monday morning minutes continue without interruption.
-              </p>
-              <div className="w-full bg-orange-200 dark:bg-orange-800 rounded-full h-2">
-                <div className="bg-orange-500 h-2 rounded-full" style={{ width: '7%' }}></div>
+          {subscription?.subscription?.status === 'trialing' && (
+            <div className="bg-orange-50 dark:bg-orange-900/20 border border-orange-200 dark:border-orange-800 rounded-lg p-4 mb-8 flex items-start gap-4">
+              <Clock className="h-6 w-6 text-orange-600 mt-1" />
+              <div className="flex-1">
+                <h3 className="font-bold text-orange-800 dark:text-orange-200" data-testid="text-trial-status">
+                  Trial Active: {daysRemaining} Days Remaining
+                </h3>
+                <p className="text-sm text-orange-700 dark:text-orange-300 mb-3">
+                  Your free trial ends on {new Date(subscription.subscription.trialEndsAt).toLocaleDateString()}. Add a payment method to ensure your Monday morning minutes continue without interruption.
+                </p>
+                <div className="w-full bg-orange-200 dark:bg-orange-800 rounded-full h-2">
+                  <div className="bg-orange-500 h-2 rounded-full" style={{ width: `${(daysRemaining / 14) * 100}%` }}></div>
+                </div>
               </div>
             </div>
-          </div>
+          )}
 
           <div className="grid gap-8 md:grid-cols-2">
             
-            {/* Payment Method - The "How you get paid" part */}
+            {/* Upgrade CTA */}
             <Card className="md:col-span-1 border-primary/20 shadow-md">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <CreditCard className="h-5 w-5 text-primary" />
-                  Payment Method
+                  Complete Setup
                 </CardTitle>
-                <CardDescription>Securely processed by Stripe</CardDescription>
+                <CardDescription>Add payment to activate your subscription</CardDescription>
               </CardHeader>
               <CardContent>
-                <form className="space-y-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="card-name">Name on Card</Label>
-                    <Input id="card-name" placeholder="John Doe" />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="card-number">Card Number</Label>
-                    <div className="relative">
-                      <Input id="card-number" placeholder="0000 0000 0000 0000" />
-                      <div className="absolute right-3 top-3">
-                        <div className="flex gap-1">
-                          <div className="w-6 h-4 bg-slate-200 rounded-sm"></div>
-                          <div className="w-6 h-4 bg-slate-200 rounded-sm"></div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <Label htmlFor="expiry">Expiry</Label>
-                      <Input id="expiry" placeholder="MM / YY" />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="cvc">CVC</Label>
-                      <Input id="cvc" placeholder="123" />
-                    </div>
+                <div className="space-y-4">
+                  <div className="bg-slate-50 dark:bg-slate-800 p-4 rounded-lg">
+                    <p className="text-sm text-muted-foreground mb-2">You're on the</p>
+                    <p className="text-2xl font-bold text-primary">
+                      {subscription?.subscription?.planType === 'multi-crew' ? 'Multi-Crew' : 'Single Site'} Plan
+                    </p>
                   </div>
                   
-                  <Button className="w-full font-bold uppercase mt-4" size="lg">
-                    Activate Subscription
-                  </Button>
+                  {multiCrewPrice && (
+                    <Button 
+                      className="w-full font-bold uppercase mt-4" 
+                      size="lg"
+                      onClick={() => handleUpgrade(multiCrewPrice.id, 'multi-crew')}
+                      disabled={checkingOut}
+                      data-testid="button-activate-subscription"
+                    >
+                      {checkingOut ? (
+                        <>
+                          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                          Processing...
+                        </>
+                      ) : (
+                        'Add Payment Method'
+                      )}
+                    </Button>
+                  )}
+                  
                   <p className="text-xs text-center text-muted-foreground mt-2">
-                    You won't be charged until your trial ends.
+                    ✓ 14-day free trial<br />
+                    ✓ Secure checkout via Stripe<br />
+                    ✓ Cancel anytime
                   </p>
-                </form>
+                </div>
               </CardContent>
             </Card>
 
@@ -120,11 +209,17 @@ export default function Dashboard() {
               <CardContent>
                 <div className="flex justify-between items-baseline mb-6 border-b pb-6">
                   <div>
-                    <h3 className="text-2xl font-bold text-primary">Multi-Crew</h3>
-                    <p className="text-sm text-muted-foreground">Up to 3 recipients</p>
+                    <h3 className="text-2xl font-bold text-primary" data-testid="text-plan-name">
+                      {subscription?.subscription?.planType === 'multi-crew' ? 'Multi-Crew' : 'Single Site'}
+                    </h3>
+                    <p className="text-sm text-muted-foreground">
+                      {subscription?.subscription?.planType === 'multi-crew' ? 'Up to 3 recipients' : '1 recipient'}
+                    </p>
                   </div>
                   <div className="text-right">
-                    <span className="text-3xl font-bold">$149</span>
+                    <span className="text-3xl font-bold" data-testid="text-plan-price">
+                      ${subscription?.subscription?.planType === 'multi-crew' ? '149' : '99'}
+                    </span>
                     <span className="text-muted-foreground">/mo</span>
                   </div>
                 </div>
@@ -138,17 +233,21 @@ export default function Dashboard() {
                     </li>
                     <li className="flex items-center gap-2 text-sm">
                       <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>3 Email Recipients</span>
+                      <span>{subscription?.subscription?.planType === 'multi-crew' ? '3' : '1'} Email Recipients</span>
                     </li>
-                    <li className="flex items-center gap-2 text-sm">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>Priority 6 AM Delivery</span>
-                    </li>
+                    {subscription?.subscription?.planType === 'multi-crew' && (
+                      <>
+                        <li className="flex items-center gap-2 text-sm">
+                          <CheckCircle className="h-4 w-4 text-green-600" />
+                          <span>Priority 6 AM Delivery</span>
+                        </li>
+                        <li className="flex items-center gap-2 text-sm">
+                          <CheckCircle className="h-4 w-4 text-green-600" />
+                          <span>Archive Access</span>
+                        </li>
+                      </>
+                    )}
                   </ul>
-                </div>
-                
-                <div className="mt-8 pt-6 border-t">
-                  <Button variant="link" className="text-muted-foreground p-0 h-auto">Change Plan</Button>
                 </div>
               </CardContent>
             </Card>
