@@ -1,9 +1,10 @@
+import { useState } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
-import { Mail, Clock, CheckCircle, FileText, Download, AlertTriangle } from "lucide-react";
-import { motion } from "framer-motion";
+import { Mail, Clock, CheckCircle, FileText, Download, AlertTriangle, Menu, X } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import heroImage from "@assets/generated_images/professional_safety_meeting_minutes_pdf_on_desk_with_phone_notification.png";
 import logoImage from "@assets/3416FCD8-9100-4575-8C62-54DAB94F5BC2_1767122133571.png";
 import hvacImage from "@assets/stock_images/hvac_contractor_tech_b1df40d1.jpg";
@@ -11,6 +12,8 @@ import rooferImage from "@assets/stock_images/roofer_construction__57041746.jpg"
 import landscaperImage from "@assets/stock_images/landscaper_gardener__773bd2ca.jpg";
 
 export default function LandingPage() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
   const fadeIn = {
     hidden: { opacity: 0, y: 20 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
@@ -32,14 +35,72 @@ export default function LandingPage() {
       <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           <div className="flex items-center">
-            <img src={logoImage} alt="OSHA Mate Notes" className="h-12" />
+            <img src={logoImage} alt="OSHA Mate Notes" className="h-10 md:h-12" />
           </div>
+          
+          {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-6">
             <a href="#how-it-works" className="text-sm font-medium hover:text-primary transition-colors">How it Works</a>
             <a href="#pricing" className="text-sm font-medium hover:text-primary transition-colors">Pricing</a>
-            <Button size="sm" className="font-bold uppercase tracking-wide">Get Started</Button>
+            <Link href="/blog/osha-compliance-guide">
+              <span className="text-sm font-medium hover:text-primary transition-colors cursor-pointer">Blog</span>
+            </Link>
+            <Link href="/auth">
+              <Button size="sm" className="font-bold uppercase tracking-wide">Get Started</Button>
+            </Link>
           </nav>
+
+          {/* Mobile Menu Button */}
+          <button 
+            className="md:hidden p-2"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            data-testid="button-mobile-menu"
+          >
+            {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
         </div>
+
+        {/* Mobile Menu */}
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              className="md:hidden border-t bg-background"
+            >
+              <nav className="container mx-auto px-4 py-4 flex flex-col gap-4">
+                <a 
+                  href="#how-it-works" 
+                  className="text-base font-medium py-2 hover:text-primary transition-colors"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  How it Works
+                </a>
+                <a 
+                  href="#pricing" 
+                  className="text-base font-medium py-2 hover:text-primary transition-colors"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Pricing
+                </a>
+                <Link href="/blog/osha-compliance-guide">
+                  <span 
+                    className="text-base font-medium py-2 hover:text-primary transition-colors block cursor-pointer"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    Blog
+                  </span>
+                </Link>
+                <Link href="/auth">
+                  <Button className="w-full font-bold uppercase tracking-wide mt-2">
+                    Get Started
+                  </Button>
+                </Link>
+              </nav>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </header>
 
       <main className="flex-1">
@@ -91,12 +152,12 @@ export default function LandingPage() {
                   className="relative rounded-lg shadow-2xl border border-border w-full transform hover:scale-[1.01] transition-transform duration-500"
                 />
                 
-                {/* Floating Badge */}
+                {/* Floating Badge - Hidden on mobile, visible on larger screens */}
                 <motion.div 
                   initial={{ y: 20, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
                   transition={{ delay: 1, duration: 0.5 }}
-                  className="absolute -bottom-6 -left-6 bg-white dark:bg-slate-800 p-4 rounded-lg shadow-xl border border-border flex items-center gap-3"
+                  className="hidden sm:flex absolute -bottom-6 -left-6 bg-white dark:bg-slate-800 p-4 rounded-lg shadow-xl border border-border items-center gap-3"
                 >
                   <div className="bg-green-100 dark:bg-green-900/30 p-2 rounded-full">
                     <CheckCircle className="h-6 w-6 text-green-600" />

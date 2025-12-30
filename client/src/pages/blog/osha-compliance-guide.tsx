@@ -1,32 +1,61 @@
+import { useState } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, CheckCircle, Calendar, FileText, Shield } from "lucide-react";
+import { ArrowLeft, CheckCircle, Calendar, FileText, Shield, Menu, X } from "lucide-react";
 
 export default function OshaComplianceGuide() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
   return (
     <div className="min-h-screen bg-white">
       <header className="bg-[#1e3a5f] text-white py-4">
         <div className="container mx-auto px-4 flex items-center justify-between">
           <Link href="/">
-            <span className="text-xl font-bold cursor-pointer">OSHA Mate Minutes</span>
+            <span className="text-lg md:text-xl font-bold cursor-pointer">OSHA Mate Minutes</span>
           </Link>
-          <Link href="/auth">
+          
+          {/* Desktop button */}
+          <Link href="/auth" className="hidden sm:block">
             <Button variant="outline" className="border-white text-white hover:bg-white hover:text-[#1e3a5f]">
               Start Free Trial
             </Button>
           </Link>
+
+          {/* Mobile menu button */}
+          <button 
+            className="sm:hidden p-2 text-white"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          >
+            {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
         </div>
+
+        {/* Mobile menu */}
+        {mobileMenuOpen && (
+          <div className="sm:hidden border-t border-white/20 mt-4">
+            <nav className="container mx-auto px-4 py-4 flex flex-col gap-3">
+              <Link href="/">
+                <span className="block py-2 text-white cursor-pointer">Home</span>
+              </Link>
+              <Link href="/auth">
+                <Button className="w-full bg-white text-[#1e3a5f] hover:bg-gray-100">
+                  Start Free Trial
+                </Button>
+              </Link>
+            </nav>
+          </div>
+        )}
       </header>
 
-      <article className="container mx-auto px-4 py-12 max-w-3xl">
+      <article className="container mx-auto px-4 py-8 md:py-12 max-w-3xl">
         <Link href="/">
-          <span className="inline-flex items-center text-[#1e3a5f] hover:underline cursor-pointer mb-6">
+          <span className="inline-flex items-center text-[#1e3a5f] hover:underline cursor-pointer mb-4 md:mb-6 text-sm md:text-base">
             <ArrowLeft className="h-4 w-4 mr-2" />
             Back to Home
           </span>
         </Link>
 
-        <h1 className="text-4xl font-bold text-[#1e3a5f] mb-4" data-testid="text-blog-title">
+        <h1 className="text-2xl md:text-4xl font-bold text-[#1e3a5f] mb-4" data-testid="text-blog-title">
           OSHA Compliance for Contractors: How to Stay Ahead in 2025
         </h1>
         
@@ -34,8 +63,8 @@ export default function OshaComplianceGuide() {
           A practical guide for HVAC, roofing, and landscaping contractors
         </p>
 
-        <div className="prose prose-lg max-w-none">
-          <p className="text-xl text-gray-700 leading-relaxed">
+        <div className="prose prose-base md:prose-lg max-w-none">
+          <p className="text-lg md:text-xl text-gray-700 leading-relaxed">
             For home-service contractors, OSHA compliance isn't just about avoiding fines—it's about protecting your crew, your reputation, and your business. Yet with constantly evolving regulations and the daily demands of running a contracting business, staying compliant can feel overwhelming.
           </p>
 
@@ -43,8 +72,8 @@ export default function OshaComplianceGuide() {
             The good news? OSHA compliance doesn't have to be complicated. With a simple weekly routine and the right systems in place, you can stay ahead of requirements while focusing on what you do best—serving your customers.
           </p>
 
-          <h2 className="text-2xl font-bold text-[#1e3a5f] mt-10 mb-4 flex items-center">
-            <Shield className="h-6 w-6 mr-3 text-orange-500" />
+          <h2 className="text-xl md:text-2xl font-bold text-[#1e3a5f] mt-8 md:mt-10 mb-4 flex items-center">
+            <Shield className="h-5 w-5 md:h-6 md:w-6 mr-2 md:mr-3 text-orange-500 flex-shrink-0" />
             Why OSHA Compliance Matters More Than Ever
           </h2>
 
@@ -75,8 +104,8 @@ export default function OshaComplianceGuide() {
             </li>
           </ul>
 
-          <h2 className="text-2xl font-bold text-[#1e3a5f] mt-10 mb-4 flex items-center">
-            <Calendar className="h-6 w-6 mr-3 text-orange-500" />
+          <h2 className="text-xl md:text-2xl font-bold text-[#1e3a5f] mt-8 md:mt-10 mb-4 flex items-center">
+            <Calendar className="h-5 w-5 md:h-6 md:w-6 mr-2 md:mr-3 text-orange-500 flex-shrink-0" />
             The Weekly Safety Meeting: Your Compliance Foundation
           </h2>
 
@@ -98,8 +127,8 @@ export default function OshaComplianceGuide() {
             The key word here is <strong>documentation</strong>. During an OSHA inspection, you'll need to prove that training happened. Without written records, it's your word against theirs—and that's a losing position.
           </p>
 
-          <h2 className="text-2xl font-bold text-[#1e3a5f] mt-10 mb-4 flex items-center">
-            <FileText className="h-6 w-6 mr-3 text-orange-500" />
+          <h2 className="text-xl md:text-2xl font-bold text-[#1e3a5f] mt-8 md:mt-10 mb-4 flex items-center">
+            <FileText className="h-5 w-5 md:h-6 md:w-6 mr-2 md:mr-3 text-orange-500 flex-shrink-0" />
             What Makes Good Safety Meeting Documentation?
           </h2>
 
@@ -122,7 +151,7 @@ export default function OshaComplianceGuide() {
             These documents should be stored for at least 5 years. During an inspection, OSHA may ask to see your training records going back several years.
           </p>
 
-          <h2 className="text-2xl font-bold text-[#1e3a5f] mt-10 mb-4">
+          <h2 className="text-xl md:text-2xl font-bold text-[#1e3a5f] mt-8 md:mt-10 mb-4">
             Industry-Specific Hazards to Address
           </h2>
 
@@ -130,7 +159,7 @@ export default function OshaComplianceGuide() {
             Different trades face different risks. Here are the top hazards OSHA watches for in each industry:
           </p>
 
-          <h3 className="text-xl font-semibold text-gray-800 mt-6 mb-3">HVAC Contractors</h3>
+          <h3 className="text-lg md:text-xl font-semibold text-gray-800 mt-6 mb-3">HVAC Contractors</h3>
           <ul className="space-y-1">
             <li>Electrical safety and lockout/tagout procedures</li>
             <li>Working with refrigerants (EPA 608 compliance)</li>
@@ -139,7 +168,7 @@ export default function OshaComplianceGuide() {
             <li>Confined space entry</li>
           </ul>
 
-          <h3 className="text-xl font-semibold text-gray-800 mt-6 mb-3">Roofing Contractors</h3>
+          <h3 className="text-lg md:text-xl font-semibold text-gray-800 mt-6 mb-3">Roofing Contractors</h3>
           <ul className="space-y-1">
             <li>Fall protection (OSHA's #1 cited violation)</li>
             <li>Ladder safety</li>
@@ -148,7 +177,7 @@ export default function OshaComplianceGuide() {
             <li>Tool and equipment safety</li>
           </ul>
 
-          <h3 className="text-xl font-semibold text-gray-800 mt-6 mb-3">Landscaping Contractors</h3>
+          <h3 className="text-lg md:text-xl font-semibold text-gray-800 mt-6 mb-3">Landscaping Contractors</h3>
           <ul className="space-y-1">
             <li>Power equipment safety (mowers, trimmers, chainsaws)</li>
             <li>Pesticide and chemical handling</li>
@@ -157,7 +186,7 @@ export default function OshaComplianceGuide() {
             <li>Vehicle and trailer safety</li>
           </ul>
 
-          <h2 className="text-2xl font-bold text-[#1e3a5f] mt-10 mb-4">
+          <h2 className="text-xl md:text-2xl font-bold text-[#1e3a5f] mt-8 md:mt-10 mb-4">
             The Simple System That Keeps You Compliant
           </h2>
 
@@ -184,8 +213,8 @@ export default function OshaComplianceGuide() {
             No researching topics. No writing documents. No wondering if you're covering the right material. Just simple, consistent compliance—week after week.
           </p>
 
-          <div className="bg-[#1e3a5f] text-white p-8 rounded-lg my-10">
-            <h3 className="text-2xl font-bold mb-4">Ready to Simplify Your Safety Compliance?</h3>
+          <div className="bg-[#1e3a5f] text-white p-6 md:p-8 rounded-lg my-8 md:my-10">
+            <h3 className="text-xl md:text-2xl font-bold mb-4">Ready to Simplify Your Safety Compliance?</h3>
             <p className="mb-6">
               Join hundreds of contractors who start every week with peace of mind. Your first 14 days are free—no credit card required to start.
             </p>
@@ -200,7 +229,7 @@ export default function OshaComplianceGuide() {
             </Link>
           </div>
 
-          <h2 className="text-2xl font-bold text-[#1e3a5f] mt-10 mb-4">
+          <h2 className="text-xl md:text-2xl font-bold text-[#1e3a5f] mt-8 md:mt-10 mb-4">
             Quick Compliance Checklist
           </h2>
 
@@ -239,7 +268,7 @@ export default function OshaComplianceGuide() {
             If you can't check every box, you may be at risk during an OSHA inspection. The good news is that starting a compliant safety program is easier than you think.
           </p>
 
-          <h2 className="text-2xl font-bold text-[#1e3a5f] mt-10 mb-4">
+          <h2 className="text-xl md:text-2xl font-bold text-[#1e3a5f] mt-8 md:mt-10 mb-4">
             The Bottom Line
           </h2>
 
@@ -257,10 +286,10 @@ export default function OshaComplianceGuide() {
         </div>
       </article>
 
-      <footer className="bg-gray-100 py-8 mt-12">
-        <div className="container mx-auto px-4 text-center text-gray-600">
+      <footer className="bg-gray-100 py-6 md:py-8 mt-8 md:mt-12">
+        <div className="container mx-auto px-4 text-center text-gray-600 text-sm md:text-base">
           <p>&copy; 2025 OSHA Mate Minutes. All rights reserved.</p>
-          <div className="mt-4 space-x-4">
+          <div className="mt-3 md:mt-4 flex flex-col sm:flex-row justify-center gap-2 sm:gap-4">
             <Link href="/terms"><span className="hover:underline cursor-pointer">Terms of Service</span></Link>
             <Link href="/privacy"><span className="hover:underline cursor-pointer">Privacy Policy</span></Link>
           </div>
