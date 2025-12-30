@@ -1,16 +1,234 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
+import { stripeService } from "./stripeService";
+import passport from "passport";
+import bcrypt from "bcryptjs";
+import { insertUserSchema } from "@shared/schema";
+import { fromZodError } from "zod-validation-error";
+
+// Middleware to check if user is authenticated
+function isAuthenticated(req: any, res: any, next: any) {
+  if (req.isAuthenticated()) {
+    return next();
+  }
+  res.status(401).json({ error: 'Not authenticated' });
+}
 
 export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
-  // put application routes here
-  // prefix all routes with /api
+  
+  // Auth routes
+  app.post('/api/auth/signup', async (req, res, next) => {
+    try {
+      const validation = insertUserSchema.safeParse(req.body);
+      if (!validation.success) {
+        return res.status(400).json({ 
+          error: fromZodError(validation.error).toString() 
+        });
+      }
 
-  // use storage to perform CRUD operations on the storage interface
-  // e.g. storage.insertUser(user) or storage.getUserByUsername(username)
+      const { email, password, companyName } = validation.data;
+
+      const existingUser = await storage.getUserByEmail(email);
+      if (existingUser) {
+        return res.status(400).json({ error: 'Email already registered' });
+      }
+
+      const hashedPassword = await bcrypt.hash(password, 10);
+      const user = await storage.createUser({
+        email,
+        password: hashedPassword,
+        companyName,
+      });
+
+      req.login(user, (err) => {
+        if (err) return next(err);
+        res.json({ 
+          user: { 
+            id: user.id, 
+            email: user.email, 
+            companyName: user.companyName 
+          } 
+        });
+      });
+    } catch (error: any) {
+      next(error);
+    }
+  });
+
+  app.post('/api/auth/login', (req, res, next) => {
+    passport.authenticate('local', (err: any, user: any, info: any) => {
+      if (err) return next(err);
+      if (!user) {
+        return res.status(401).json({ error: info?.message || 'Invalid credentials' });
+      }
+
+      req.login(user, (err) => {
+        if (err) return next(err);
+        res.json({ 
+          user: { 
+            id: user.id, 
+            email: user.email, 
+            companyName: user.companyName 
+          } 
+        });
+      });
+    })(req, res, next);
+  });
+
+  app.post('/api/auth/logout', (req, res) => {
+    req.logout(() => {
+      res.json({ success: true });
+    });
+  });
+
+  app.get('/api/auth/me', isAuthenticated, (req: any, res) => {
+    const user = req.user;
+    res.json({ 
+      user: { 
+        id: user.id, 
+        email: user.email, 
+        companyName: user.companyName,
+        stripeCustomerId: user.stripeCustomerId,
+        stripeSubscriptionId: user.stripeSubscriptionId,
+      } 
+    });
+  });
+
+  // Subscription routes
+  app.get('/api/subscription', isAuthenticated, async (req: any, res) => {
+    try {
+      const user = req.user;
+      
+      // Get subscription from app database
+      const subscription = await storage.getSubscription(user.id);
+      
+      // If user has a Stripe subscription, get latest data from Stripe schema
+      let stripeSubscription = null;
+      if (user.stripeSubscriptionId) {
+        stripeSubscription = await storage.getStripeSubscription(user.stripeSubscriptionId);
+      }
+
+      res.json({ 
+        subscription,
+        stripeSubscription,
+      });
+    } catch (error: any) {
+      res.status(500).json({ error: error.message });
+    }
+  });
+
+  // Create checkout session
+  app.post('/api/checkout', isAuthenticated, async (req: any, res) => {
+    try {
+      const user = req.user;
+      const { priceId, planType } = req.body;
+
+      if (!priceId || !planType) {
+        return res.status(400).json({ error: 'priceId and planType required' });
+      }
+
+      // Create or get Stripe customer
+      let customerId = user.stripeCustomerId;
+      if (!customerId) {
+        const customer = await stripeService.createCustomer(
+          user.email, 
+          user.id, 
+          user.companyName
+        );
+        await storage.updateUserStripeInfo(user.id, { 
+          stripeCustomerId: customer.id 
+        });
+        customerId = customer.id;
+      }
+
+      // Create checkout session
+      const baseUrl = `${req.protocol}://${req.get('host')}`;
+      const session = await stripeService.createCheckoutSession(
+        customerId,
+        priceId,
+        `${baseUrl}/dashboard?checkout=success`,
+        `${baseUrl}/dashboard?checkout=canceled`
+      );
+
+      // Create subscription record in app database
+      const trialEndsAt = new Date();
+      trialEndsAt.setDate(trialEndsAt.getDate() + 14);
+
+      await storage.createSubscription({
+        userId: user.id,
+        stripeCustomerId: customerId,
+        stripePriceId: priceId,
+        planType,
+        status: 'trialing',
+        trialEndsAt,
+      });
+
+      res.json({ url: session.url });
+    } catch (error: any) {
+      res.status(500).json({ error: error.message });
+    }
+  });
+
+  // Get products and prices from Stripe
+  app.get('/api/products', async (_req, res) => {
+    try {
+      const rows = await storage.listProductsWithPrices();
+
+      // Group prices by product
+      const productsMap = new Map();
+      for (const row of rows) {
+        if (!productsMap.has(row.product_id)) {
+          productsMap.set(row.product_id, {
+            id: row.product_id,
+            name: row.product_name,
+            description: row.product_description,
+            active: row.product_active,
+            metadata: row.product_metadata,
+            prices: []
+          });
+        }
+        if (row.price_id) {
+          productsMap.get(row.product_id).prices.push({
+            id: row.price_id,
+            unit_amount: row.unit_amount,
+            currency: row.currency,
+            recurring: row.recurring,
+            active: row.price_active,
+            metadata: row.price_metadata,
+          });
+        }
+      }
+
+      res.json({ data: Array.from(productsMap.values()) });
+    } catch (error: any) {
+      res.status(500).json({ error: error.message });
+    }
+  });
+
+  // Customer portal
+  app.post('/api/customer-portal', isAuthenticated, async (req: any, res) => {
+    try {
+      const user = req.user;
+
+      if (!user.stripeCustomerId) {
+        return res.status(400).json({ error: 'No Stripe customer found' });
+      }
+
+      const baseUrl = `${req.protocol}://${req.get('host')}`;
+      const session = await stripeService.createCustomerPortalSession(
+        user.stripeCustomerId,
+        `${baseUrl}/dashboard`
+      );
+
+      res.json({ url: session.url });
+    } catch (error: any) {
+      res.status(500).json({ error: error.message });
+    }
+  });
 
   return httpServer;
 }
