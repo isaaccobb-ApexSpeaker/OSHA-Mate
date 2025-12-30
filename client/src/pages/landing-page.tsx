@@ -6,6 +6,9 @@ import { Mail, Clock, CheckCircle, FileText, Download, AlertTriangle } from "luc
 import { motion } from "framer-motion";
 import heroImage from "@assets/generated_images/professional_safety_meeting_minutes_pdf_on_desk_with_phone_notification.png";
 import logoImage from "@assets/generated_images/oshamate_safety_compliance_logo.png";
+import hvacImage from "@assets/stock_images/hvac_contractor_tech_b1df40d1.jpg";
+import rooferImage from "@assets/stock_images/roofer_construction__57041746.jpg";
+import landscaperImage from "@assets/stock_images/landscaper_gardener__773bd2ca.jpg";
 
 export default function LandingPage() {
   const fadeIn = {
@@ -211,6 +214,78 @@ export default function LandingPage() {
                 </motion.div>
               ))}
             </motion.div>
+          </div>
+        </section>
+
+        {/* Who We Serve */}
+        <section className="py-24 bg-background">
+          <div className="container mx-auto px-4">
+            <div className="text-center mb-16">
+              <h2 className="text-3xl md:text-4xl font-bold mb-4">Built for Local Contractors</h2>
+              <p className="text-lg text-muted-foreground">Trusted by home-service professionals who value simplicity and compliance.</p>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+              <motion.div 
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5 }}
+                className="relative group overflow-hidden rounded-xl shadow-lg"
+              >
+                <img 
+                  src={hvacImage} 
+                  alt="HVAC Contractor" 
+                  className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-6">
+                  <div>
+                    <h3 className="text-xl font-bold text-white">HVAC Technicians</h3>
+                    <p className="text-slate-200 text-sm">Heating, cooling & ventilation pros</p>
+                  </div>
+                </div>
+              </motion.div>
+
+              <motion.div 
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.1 }}
+                className="relative group overflow-hidden rounded-xl shadow-lg"
+              >
+                <img 
+                  src={rooferImage} 
+                  alt="Roofer" 
+                  className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-6">
+                  <div>
+                    <h3 className="text-xl font-bold text-white">Roofers</h3>
+                    <p className="text-slate-200 text-sm">Residential & commercial roofing</p>
+                  </div>
+                </div>
+              </motion.div>
+
+              <motion.div 
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.2 }}
+                className="relative group overflow-hidden rounded-xl shadow-lg"
+              >
+                <img 
+                  src={landscaperImage} 
+                  alt="Landscaper" 
+                  className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-6">
+                  <div>
+                    <h3 className="text-xl font-bold text-white">Landscapers</h3>
+                    <p className="text-slate-200 text-sm">Lawn care & outdoor services</p>
+                  </div>
+                </div>
+              </motion.div>
+            </div>
           </div>
         </section>
 
