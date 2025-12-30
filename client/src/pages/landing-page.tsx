@@ -222,17 +222,67 @@ export default function LandingPage() {
               Join 45+ local contractors who have automated their Monday mornings.
             </p>
 
-            <div className="bg-card border p-8 md:p-12 rounded-2xl shadow-lg max-w-lg mx-auto">
-               <div className="flex justify-center items-baseline mb-2">
-                 <span className="text-5xl font-bold tracking-tight">$49</span>
-                 <span className="text-muted-foreground ml-1">/month</span>
+            <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto items-center">
+               {/* Standard Plan */}
+               <div className="bg-card border p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+                 <h3 className="text-2xl font-bold mb-2">Single Site</h3>
+                 <p className="text-muted-foreground mb-6">Perfect for owner-operators.</p>
+                 <div className="flex items-baseline mb-2">
+                   <span className="text-4xl font-bold tracking-tight">$99</span>
+                   <span className="text-muted-foreground ml-1">/mo</span>
+                 </div>
+                 <ul className="space-y-3 mb-8 text-left">
+                   <li className="flex items-center gap-2">
+                     <CheckCircle className="h-4 w-4 text-primary" />
+                     <span>1 Email Recipient</span>
+                   </li>
+                   <li className="flex items-center gap-2">
+                     <CheckCircle className="h-4 w-4 text-primary" />
+                     <span>Weekly PDF Minutes</span>
+                   </li>
+                   <li className="flex items-center gap-2">
+                     <CheckCircle className="h-4 w-4 text-primary" />
+                     <span>OSHA Topic Database</span>
+                   </li>
+                 </ul>
+                 <Button variant="outline" className="w-full font-bold uppercase">Start Free Trial</Button>
                </div>
-               <p className="text-sm text-muted-foreground mb-8">No per-user fees. Cancel anytime.</p>
-               
-               <Button size="lg" className="w-full text-lg h-14 font-bold uppercase mb-4">
-                 Get Started Now
-               </Button>
-               <p className="text-xs text-muted-foreground">Includes 14-day free trial. No credit card required to start.</p>
+
+               {/* Pro Plan */}
+               <div className="bg-primary/5 border-2 border-primary p-8 rounded-2xl shadow-lg relative transform md:-translate-y-4">
+                 <div className="absolute top-0 right-0 left-0 -mt-4 flex justify-center">
+                   <span className="bg-primary text-primary-foreground text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Most Popular</span>
+                 </div>
+                 <h3 className="text-2xl font-bold mb-2 text-primary">Multi-Crew</h3>
+                 <p className="text-muted-foreground mb-6">For growing teams.</p>
+                 <div className="flex items-baseline mb-2">
+                   <span className="text-5xl font-bold tracking-tight">$149</span>
+                   <span className="text-muted-foreground ml-1">/mo</span>
+                 </div>
+                 <p className="text-xs text-muted-foreground mb-8">Up to 3 recipients included</p>
+                 
+                 <ul className="space-y-3 mb-8 text-left">
+                   <li className="flex items-center gap-2">
+                     <CheckCircle className="h-5 w-5 text-green-600" />
+                     <span className="font-medium">Everything in Single</span>
+                   </li>
+                   <li className="flex items-center gap-2">
+                     <CheckCircle className="h-5 w-5 text-green-600" />
+                     <span className="font-medium">Up to 3 Email Recipients</span>
+                   </li>
+                   <li className="flex items-center gap-2">
+                     <CheckCircle className="h-5 w-5 text-green-600" />
+                     <span className="font-medium">Priority 6:00 AM Delivery</span>
+                   </li>
+                   <li className="flex items-center gap-2">
+                     <CheckCircle className="h-5 w-5 text-green-600" />
+                     <span className="font-medium">Archive Access</span>
+                   </li>
+                 </ul>
+                 <Button size="lg" className="w-full font-bold uppercase h-12 shadow-md">
+                   Get Started Now
+                 </Button>
+               </div>
             </div>
           </div>
         </section>
