@@ -104,6 +104,24 @@ export default function OshaComplianceGuide() {
             </li>
           </ul>
 
+          {/* Podcast Section */}
+          <div className="bg-gray-50 border border-gray-200 rounded-lg p-6 my-8">
+            <h3 className="text-lg font-bold text-[#1e3a5f] mb-3">Listen & Learn: OSHA Safety Podcast</h3>
+            <p className="text-gray-600 text-sm mb-4">
+              Want to dive deeper? Listen to the OH&S SafetyPod for expert insights on OSHA compliance, hazard prevention, and safety best practices for small businesses.
+            </p>
+            <iframe 
+              style={{ borderRadius: "12px" }}
+              src="https://open.spotify.com/embed/show/0l4veS6h8kDaVkHfLEfnxH?utm_source=generator&theme=0" 
+              width="100%" 
+              height="152" 
+              frameBorder="0" 
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+              loading="lazy"
+              title="OH&S SafetyPod Podcast"
+            />
+          </div>
+
           <h2 className="text-xl md:text-2xl font-bold text-[#1e3a5f] mt-8 md:mt-10 mb-4 flex items-center">
             <Calendar className="h-5 w-5 md:h-6 md:w-6 mr-2 md:mr-3 text-orange-500 flex-shrink-0" />
             The Weekly Safety Meeting: Your Compliance Foundation
