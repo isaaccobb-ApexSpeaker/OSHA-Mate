@@ -251,37 +251,38 @@ export async function registerRoutes(
     }
   });
 
-  // Get products and prices from Stripe
+  // Get products and prices from Stripe API directly
   app.get('/api/products', async (_req, res) => {
     try {
-      const rows = await storage.listProductsWithPrices();
+      const { getUncachableStripeClient } = await import('./stripeClient');
+      const stripe = await getUncachableStripeClient();
+      
+      // Fetch products and prices directly from Stripe
+      const [products, prices] = await Promise.all([
+        stripe.products.list({ active: true, limit: 100 }),
+        stripe.prices.list({ active: true, limit: 100 })
+      ]);
 
       // Group prices by product
-      const productsMap = new Map();
-      for (const row of rows) {
-        if (!productsMap.has(row.product_id)) {
-          productsMap.set(row.product_id, {
-            id: row.product_id,
-            name: row.product_name,
-            description: row.product_description,
-            active: row.product_active,
-            metadata: row.product_metadata,
-            prices: []
-          });
-        }
-        if (row.price_id) {
-          productsMap.get(row.product_id).prices.push({
-            id: row.price_id,
-            unit_amount: row.unit_amount,
-            currency: row.currency,
-            recurring: row.recurring,
-            active: row.price_active,
-            metadata: row.price_metadata,
-          });
-        }
-      }
+      const productsWithPrices = products.data.map(product => ({
+        id: product.id,
+        name: product.name,
+        description: product.description,
+        active: product.active,
+        metadata: product.metadata,
+        prices: prices.data
+          .filter(price => price.product === product.id)
+          .map(price => ({
+            id: price.id,
+            unit_amount: price.unit_amount,
+            currency: price.currency,
+            recurring: price.recurring,
+            active: price.active,
+            metadata: price.metadata,
+          }))
+      }));
 
-      res.json({ data: Array.from(productsMap.values()) });
+      res.json({ data: productsWithPrices });
     } catch (error: any) {
       res.status(500).json({ error: error.message });
     }
