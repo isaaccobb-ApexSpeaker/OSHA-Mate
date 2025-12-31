@@ -152,6 +152,7 @@ export default function LandingPage() {
                   loop
                   muted
                   playsInline
+                  controls
                   className="relative rounded-lg shadow-2xl border border-border w-full transform hover:scale-[1.01] transition-transform duration-500"
                 />
                 
