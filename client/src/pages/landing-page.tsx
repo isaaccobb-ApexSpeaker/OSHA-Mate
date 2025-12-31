@@ -146,9 +146,12 @@ export default function LandingPage() {
                 className="relative"
               >
                 <div className="absolute -inset-4 bg-gradient-to-r from-primary/20 to-secondary/20 rounded-2xl blur-2xl opacity-50"></div>
-                <img 
-                  src={heroImage} 
-                  alt="Safety Meeting Minutes PDF Preview" 
+                <video 
+                  src="https://content.dashtoon.ai/frameo-merged-videos/projects/PROJveRQO4fvFvXtsBX2/final_merged_d1cf4a3b.mp4"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
                   className="relative rounded-lg shadow-2xl border border-border w-full transform hover:scale-[1.01] transition-transform duration-500"
                 />
                 
