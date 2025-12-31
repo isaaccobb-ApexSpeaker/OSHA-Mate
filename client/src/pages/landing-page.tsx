@@ -172,6 +172,21 @@ export default function LandingPage() {
           </div>
         </section>
 
+        {/* Logo Section */}
+        <section className="py-16 bg-white dark:bg-slate-950">
+          <div className="container mx-auto px-4 flex justify-center">
+            <motion.img 
+              src={logoImage} 
+              alt="OSHA Mate Notes" 
+              className="h-24 md:h-32 lg:h-40"
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+            />
+          </div>
+        </section>
+
         {/* Problem vs Solution */}
         <section className="py-24 bg-background">
           <div className="container mx-auto px-4">
