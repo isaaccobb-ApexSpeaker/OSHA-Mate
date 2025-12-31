@@ -36,9 +36,8 @@ async function initStripe() {
   try {
     log('Initializing Stripe schema...', 'stripe');
     await runMigrations({ 
-      databaseUrl,
-      schema: 'stripe'
-    });
+      databaseUrl
+    } as any);
     log('Stripe schema ready', 'stripe');
 
     const stripeSync = await getStripeSync();
