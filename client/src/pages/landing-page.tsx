@@ -178,7 +178,7 @@ export default function LandingPage() {
             <motion.img 
               src={logoImage} 
               alt="OSHA Mate Notes" 
-              className="h-24 md:h-32 lg:h-40"
+              className="h-32 md:h-44 lg:h-56"
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
