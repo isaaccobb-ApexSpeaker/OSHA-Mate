@@ -457,8 +457,9 @@ export default function LandingPage() {
             <Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
             <a href="mailto:support@oshamateminutes.com" className="hover:text-white transition-colors">Contact</a>
           </div>
-          <div className="text-sm text-slate-500">
-            © 2025 OSHA Mate Minutes.
+          <div className="text-sm text-slate-500 text-center md:text-right">
+            <p className="font-medium text-slate-400">A Veteran Owned Business</p>
+            <p>© 2025 OSHA Mate Minutes.</p>
           </div>
         </div>
       </footer>
