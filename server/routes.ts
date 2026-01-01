@@ -113,6 +113,7 @@ export async function registerRoutes(
         stripeCustomerId: user.stripeCustomerId,
         stripeSubscriptionId: user.stripeSubscriptionId,
         emailVerified: user.emailVerified,
+        renewalReminderOptOut: user.renewalReminderOptOut,
       } 
     });
   });

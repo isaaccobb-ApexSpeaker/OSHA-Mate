@@ -47,7 +47,15 @@ Preferred communication style: Simple, everyday language.
   - Subscription billing with 14-day trial periods
   - Customer portal for self-service billing management
   - Managed webhooks auto-configured for deployment domain
-- **Products**: Single Site ($99/mo) and Multi-Crew plans
+  - Monthly and annual billing options
+- **Products**: Single Site ($99/mo or $990/year) and Multi-Crew ($149/mo or $1,490/year)
+
+### Renewal Reminders
+- **Scheduler**: Hourly background job checks for upcoming renewals
+- **Email Schedule**: 30 days, 14 days, 3 days before, and day of renewal
+- **Idempotency**: `renewal_reminders_sent` table prevents duplicate emails
+- **Opt-out**: Users can disable reminder emails (except day-of confirmation) via `/api/user/renewal-reminders`
+- **Database Index**: Unique index on (subscription_id, reminder_type, date_trunc('day', renewal_date))
 
 ### Build System
 - **Development**: Vite dev server with HMR on port 5000

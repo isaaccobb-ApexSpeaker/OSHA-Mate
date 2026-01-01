@@ -154,27 +154,23 @@ export class DatabaseStorage implements IStorage {
   }
 
   async hasReminderBeenSent(subscriptionId: string, reminderType: string, renewalDate: Date): Promise<boolean> {
-    const [existing] = await db
-      .select()
-      .from(renewalRemindersSent)
-      .where(eq(renewalRemindersSent.subscriptionId, subscriptionId))
-      .limit(1);
-    
-    if (!existing) return false;
-    
-    const results = await db
-      .select()
-      .from(renewalRemindersSent)
-      .where(eq(renewalRemindersSent.subscriptionId, subscriptionId));
-    
-    return results.some(r => 
-      r.reminderType === reminderType && 
-      r.renewalDate.getTime() === renewalDate.getTime()
+    const result = await db.execute(
+      sql`SELECT 1 FROM renewal_reminders_sent 
+          WHERE subscription_id = ${subscriptionId} 
+          AND reminder_type = ${reminderType}
+          AND date_trunc('day', renewal_date) = date_trunc('day', ${renewalDate}::timestamp)
+          LIMIT 1`
     );
+    
+    return result.rows.length > 0;
   }
 
   async recordReminderSent(reminder: InsertRenewalReminder): Promise<RenewalReminderSent> {
-    const [record] = await db.insert(renewalRemindersSent).values(reminder).returning();
+    const [record] = await db
+      .insert(renewalRemindersSent)
+      .values(reminder)
+      .onConflictDoNothing()
+      .returning();
     return record;
   }
 

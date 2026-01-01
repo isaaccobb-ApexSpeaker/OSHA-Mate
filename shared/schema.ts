@@ -51,6 +51,8 @@ export const renewalRemindersSent = pgTable("renewal_reminders_sent", {
   renewalDate: timestamp("renewal_date").notNull(),
   sentAt: timestamp("sent_at").notNull().default(sql`now()`),
 });
+// Note: Unique index on (subscription_id, reminder_type, date_trunc('day', renewal_date)) 
+// is created via SQL migration for idempotency
 
 // Insert Schemas
 export const insertUserSchema = createInsertSchema(users).pick({
