@@ -24,6 +24,7 @@ export const subscriptions = pgTable("subscriptions", {
   stripePriceId: text("stripe_price_id"),
   status: text("status").notNull().default("trialing"), // trialing, active, canceled, past_due
   planType: text("plan_type").notNull(), // single-site, multi-crew
+  billingInterval: text("billing_interval").notNull().default("month"), // month, year
   recipientEmails: text("recipient_emails").array(), // For multi-crew plans
   trialEndsAt: timestamp("trial_ends_at"),
   currentPeriodEnd: timestamp("current_period_end"),

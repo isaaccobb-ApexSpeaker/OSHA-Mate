@@ -13,6 +13,7 @@ import landscaperImage from "@assets/stock_images/landscaper_gardener__773bd2ca.
 
 export default function LandingPage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [billingInterval, setBillingInterval] = useState<'month' | 'year'>('year');
 
   const fadeIn = {
     hidden: { opacity: 0, y: 20 },
@@ -375,9 +376,40 @@ export default function LandingPage() {
               Early Access
             </div>
             <h2 className="text-4xl md:text-5xl font-heading font-bold mb-6">Start Your Automation</h2>
-            <p className="text-xl text-muted-foreground mb-10">
+            <p className="text-xl text-muted-foreground mb-6">
               Join 45+ local contractors who have automated their Monday mornings.
             </p>
+
+            {/* Billing Toggle */}
+            <div className="flex items-center justify-center gap-4 mb-10">
+              <button
+                onClick={() => setBillingInterval('month')}
+                className={`px-4 py-2 rounded-lg font-medium transition-all ${
+                  billingInterval === 'month' 
+                    ? 'bg-primary text-primary-foreground' 
+                    : 'bg-muted hover:bg-muted/80'
+                }`}
+                data-testid="toggle-monthly"
+              >
+                Monthly
+              </button>
+              <button
+                onClick={() => setBillingInterval('year')}
+                className={`px-4 py-2 rounded-lg font-medium transition-all ${
+                  billingInterval === 'year' 
+                    ? 'bg-primary text-primary-foreground' 
+                    : 'bg-muted hover:bg-muted/80'
+                }`}
+                data-testid="toggle-annual"
+              >
+                Annual
+              </button>
+              {billingInterval === 'year' && (
+                <span className="text-sm font-medium text-green-600 bg-green-100 px-3 py-1 rounded-full">
+                  Save 2 months
+                </span>
+              )}
+            </div>
 
             <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto items-center">
                {/* Standard Plan */}
@@ -385,9 +417,21 @@ export default function LandingPage() {
                  <h3 className="text-2xl font-bold mb-2">Single Site</h3>
                  <p className="text-muted-foreground mb-6">Perfect for owner-operators.</p>
                  <div className="flex items-baseline mb-2">
-                   <span className="text-4xl font-bold tracking-tight">$99</span>
-                   <span className="text-muted-foreground ml-1">/mo</span>
+                   {billingInterval === 'month' ? (
+                     <>
+                       <span className="text-4xl font-bold tracking-tight">$99</span>
+                       <span className="text-muted-foreground ml-1">/mo</span>
+                     </>
+                   ) : (
+                     <>
+                       <span className="text-4xl font-bold tracking-tight">$990</span>
+                       <span className="text-muted-foreground ml-1">/year</span>
+                     </>
+                   )}
                  </div>
+                 {billingInterval === 'year' && (
+                   <p className="text-xs text-green-600 font-medium mb-4">$82.50/mo billed annually</p>
+                 )}
                  <ul className="space-y-3 mb-8 text-left">
                    <li className="flex items-center gap-2">
                      <CheckCircle className="h-4 w-4 text-primary" />
@@ -402,7 +446,11 @@ export default function LandingPage() {
                      <span>OSHA Topic Database</span>
                    </li>
                  </ul>
-                 <Button variant="outline" className="w-full font-bold uppercase">Start Free Trial</Button>
+                 <Link href="/auth">
+                   <Button variant="outline" className="w-full font-bold uppercase" data-testid="button-start-trial-single">
+                     Start Free Trial
+                   </Button>
+                 </Link>
                </div>
 
                {/* Pro Plan */}
@@ -413,10 +461,23 @@ export default function LandingPage() {
                  <h3 className="text-2xl font-bold mb-2 text-primary">Multi-Crew</h3>
                  <p className="text-muted-foreground mb-6">For growing teams.</p>
                  <div className="flex items-baseline mb-2">
-                   <span className="text-5xl font-bold tracking-tight">$149</span>
-                   <span className="text-muted-foreground ml-1">/mo</span>
+                   {billingInterval === 'month' ? (
+                     <>
+                       <span className="text-5xl font-bold tracking-tight">$149</span>
+                       <span className="text-muted-foreground ml-1">/mo</span>
+                     </>
+                   ) : (
+                     <>
+                       <span className="text-5xl font-bold tracking-tight">$1,490</span>
+                       <span className="text-muted-foreground ml-1">/year</span>
+                     </>
+                   )}
                  </div>
-                 <p className="text-xs text-muted-foreground mb-8">Up to 3 recipients included</p>
+                 {billingInterval === 'year' ? (
+                   <p className="text-xs text-green-600 font-medium mb-8">$124.17/mo billed annually</p>
+                 ) : (
+                   <p className="text-xs text-muted-foreground mb-8">Up to 3 recipients included</p>
+                 )}
                  
                  <ul className="space-y-3 mb-8 text-left">
                    <li className="flex items-center gap-2">
@@ -443,6 +504,7 @@ export default function LandingPage() {
                  </Link>
                </div>
             </div>
+            <p className="text-sm text-muted-foreground mt-8">Annual plans available — preferred by growing teams.</p>
           </div>
         </section>
       </main>
