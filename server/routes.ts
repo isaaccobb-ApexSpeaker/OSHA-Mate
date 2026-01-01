@@ -288,6 +288,23 @@ export async function registerRoutes(
     }
   });
 
+  // Renewal reminder opt-out toggle
+  app.patch('/api/user/renewal-reminders', isAuthenticated, async (req: any, res) => {
+    try {
+      const user = req.user;
+      const { optOut } = req.body;
+
+      if (typeof optOut !== 'boolean') {
+        return res.status(400).json({ error: 'optOut must be a boolean' });
+      }
+
+      const updatedUser = await storage.updateUserRenewalOptOut(user.id, optOut);
+      res.json({ renewalReminderOptOut: updatedUser.renewalReminderOptOut });
+    } catch (error: any) {
+      res.status(500).json({ error: error.message });
+    }
+  });
+
   // Customer portal
   app.post('/api/customer-portal', isAuthenticated, async (req: any, res) => {
     try {

@@ -10,6 +10,7 @@ import passport from "passport";
 import { Strategy as LocalStrategy } from "passport-local";
 import { storage } from "./storage";
 import bcrypt from "bcryptjs";
+import { startRenewalReminderScheduler } from "./renewalReminders";
 
 const app = express();
 const httpServer = createServer(app);
@@ -212,6 +213,10 @@ async function initStripe() {
     },
     () => {
       log(`serving on port ${port}`);
+      
+      // Start renewal reminder scheduler
+      startRenewalReminderScheduler();
+      log('Renewal reminder scheduler started', 'scheduler');
     },
   );
 })();

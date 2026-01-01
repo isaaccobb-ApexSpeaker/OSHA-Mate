@@ -2,14 +2,16 @@ import { drizzle } from "drizzle-orm/node-postgres";
 import pkg from "pg";
 const { Pool } = pkg;
 import { eq, sql } from "drizzle-orm";
-import { users, subscriptions, safetyMinutes } from "@shared/schema";
+import { users, subscriptions, safetyMinutes, renewalRemindersSent } from "@shared/schema";
 import type { 
   User, 
   InsertUser, 
   Subscription, 
   InsertSubscription,
   SafetyMinutes,
-  InsertSafetyMinutes 
+  InsertSafetyMinutes,
+  InsertRenewalReminder,
+  RenewalReminderSent
 } from "@shared/schema";
 
 const pool = new Pool({
@@ -39,6 +41,12 @@ export interface IStorage {
   // Safety Minutes operations
   getSafetyMinutes(userId: string, limit?: number): Promise<SafetyMinutes[]>;
   createSafetyMinutes(minutes: InsertSafetyMinutes): Promise<SafetyMinutes>;
+  
+  // Renewal reminder operations
+  getActiveSubscriptionsWithUsers(): Promise<Array<{subscription: Subscription, user: User}>>;
+  hasReminderBeenSent(subscriptionId: string, reminderType: string, renewalDate: Date): Promise<boolean>;
+  recordReminderSent(reminder: InsertRenewalReminder): Promise<RenewalReminderSent>;
+  updateUserRenewalOptOut(userId: string, optOut: boolean): Promise<User>;
   
   // Stripe data queries
   getProduct(productId: string): Promise<any>;
@@ -130,6 +138,53 @@ export class DatabaseStorage implements IStorage {
   async createSafetyMinutes(insertMinutes: InsertSafetyMinutes): Promise<SafetyMinutes> {
     const [minutes] = await db.insert(safetyMinutes).values(insertMinutes).returning();
     return minutes;
+  }
+
+  // Renewal reminder operations
+  async getActiveSubscriptionsWithUsers(): Promise<Array<{subscription: Subscription, user: User}>> {
+    const result = await db
+      .select({
+        subscription: subscriptions,
+        user: users
+      })
+      .from(subscriptions)
+      .innerJoin(users, eq(subscriptions.userId, users.id))
+      .where(eq(subscriptions.status, 'active'));
+    return result;
+  }
+
+  async hasReminderBeenSent(subscriptionId: string, reminderType: string, renewalDate: Date): Promise<boolean> {
+    const [existing] = await db
+      .select()
+      .from(renewalRemindersSent)
+      .where(eq(renewalRemindersSent.subscriptionId, subscriptionId))
+      .limit(1);
+    
+    if (!existing) return false;
+    
+    const results = await db
+      .select()
+      .from(renewalRemindersSent)
+      .where(eq(renewalRemindersSent.subscriptionId, subscriptionId));
+    
+    return results.some(r => 
+      r.reminderType === reminderType && 
+      r.renewalDate.getTime() === renewalDate.getTime()
+    );
+  }
+
+  async recordReminderSent(reminder: InsertRenewalReminder): Promise<RenewalReminderSent> {
+    const [record] = await db.insert(renewalRemindersSent).values(reminder).returning();
+    return record;
+  }
+
+  async updateUserRenewalOptOut(userId: string, optOut: boolean): Promise<User> {
+    const [user] = await db
+      .update(users)
+      .set({ renewalReminderOptOut: optOut })
+      .where(eq(users.id, userId))
+      .returning();
+    return user;
   }
 
   // Query Stripe data from stripe.* tables
