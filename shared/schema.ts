@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { pgTable, text, varchar, timestamp, integer } from "drizzle-orm/pg-core";
+import { pgTable, text, varchar, timestamp, integer, boolean } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -13,6 +13,7 @@ export const users = pgTable("users", {
   emailVerified: timestamp("email_verified"),
   verificationToken: text("verification_token"),
   verificationTokenExpires: timestamp("verification_token_expires"),
+  renewalReminderOptOut: boolean("renewal_reminder_opt_out").notNull().default(false),
   createdAt: timestamp("created_at").notNull().default(sql`now()`),
 });
 
@@ -43,6 +44,14 @@ export const safetyMinutes = pgTable("safety_minutes", {
   createdAt: timestamp("created_at").notNull().default(sql`now()`),
 });
 
+export const renewalRemindersSent = pgTable("renewal_reminders_sent", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  subscriptionId: varchar("subscription_id").notNull().references(() => subscriptions.id, { onDelete: 'cascade' }),
+  reminderType: text("reminder_type").notNull(), // 30_days, 14_days, 3_days, day_of
+  renewalDate: timestamp("renewal_date").notNull(),
+  sentAt: timestamp("sent_at").notNull().default(sql`now()`),
+});
+
 // Insert Schemas
 export const insertUserSchema = createInsertSchema(users).pick({
   email: true,
@@ -64,6 +73,11 @@ export const insertSafetyMinutesSchema = createInsertSchema(safetyMinutes).omit(
   createdAt: true,
 });
 
+export const insertRenewalReminderSchema = createInsertSchema(renewalRemindersSent).omit({
+  id: true,
+  sentAt: true,
+});
+
 // Types
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
@@ -73,3 +87,6 @@ export type Subscription = typeof subscriptions.$inferSelect;
 
 export type InsertSafetyMinutes = z.infer<typeof insertSafetyMinutesSchema>;
 export type SafetyMinutes = typeof safetyMinutes.$inferSelect;
+
+export type InsertRenewalReminder = z.infer<typeof insertRenewalReminderSchema>;
+export type RenewalReminderSent = typeof renewalRemindersSent.$inferSelect;
