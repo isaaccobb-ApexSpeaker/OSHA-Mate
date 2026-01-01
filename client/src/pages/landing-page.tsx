@@ -6,7 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Mail, Clock, CheckCircle, FileText, Download, AlertTriangle, Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import heroImage from "@assets/generated_images/professional_safety_meeting_minutes_pdf_on_desk_with_phone_notification.png";
-import logoImage from "@assets/3416FCD8-9100-4575-8C62-54DAB94F5BC2_1767122133571.png";
+import logoImage from "@assets/generated_images/osha_mate_minutes_logo.png";
 import hvacImage from "@assets/stock_images/hvac_contractor_tech_b1df40d1.jpg";
 import rooferImage from "@assets/stock_images/roofer_construction__57041746.jpg";
 import landscaperImage from "@assets/stock_images/landscaper_gardener__773bd2ca.jpg";
@@ -35,7 +35,7 @@ export default function LandingPage() {
       <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           <div className="flex items-center">
-            <img src={logoImage} alt="OSHA Mate Notes" className="h-10 md:h-12" />
+            <img src={logoImage} alt="OSHA Mate Minutes" className="h-10 md:h-12" />
           </div>
           
           {/* Desktop Navigation */}
@@ -181,7 +181,7 @@ export default function LandingPage() {
           <div className="container mx-auto px-4 flex justify-center">
             <motion.img 
               src={logoImage} 
-              alt="OSHA Mate Notes" 
+              alt="OSHA Mate Minutes" 
               className="h-32 md:h-44 lg:h-56"
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
@@ -450,7 +450,7 @@ export default function LandingPage() {
       <footer className="bg-slate-900 text-slate-300 py-12 border-t border-slate-800">
         <div className="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="flex items-center">
-            <img src={logoImage} alt="OSHA Mate Notes" className="h-10" />
+            <img src={logoImage} alt="OSHA Mate Minutes" className="h-10" />
           </div>
           <div className="flex gap-8 text-sm">
             <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
