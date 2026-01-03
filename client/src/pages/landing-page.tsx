@@ -120,8 +120,8 @@ export default function LandingPage() {
                   OSHA Compliant Safety Minutes
                 </div>
                 <h1 className="text-4xl md:text-6xl font-heading font-bold leading-tight mb-6">
-                  Weekly Safety Minutes. <br />
-                  <span className="text-primary">Zero Effort.</span>
+                  OSHA Compliance for Small Businesses — <br />
+                  <span className="text-primary">Done in Minutes, Not Hours.</span>
                 </h1>
                 <p className="text-xl text-muted-foreground mb-8 leading-relaxed max-w-lg">
                   Stop overpaying for bloated SaaS. Get a legally compliant, 1-page safety meeting PDF emailed to you every Monday morning at 6 AM.
