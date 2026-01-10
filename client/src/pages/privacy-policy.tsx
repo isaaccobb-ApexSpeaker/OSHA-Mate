@@ -115,7 +115,7 @@ export default function PrivacyPolicy() {
               <li><strong>Restriction:</strong> Request limitation of processing of your data</li>
             </ul>
             <p className="text-muted-foreground leading-relaxed mt-4">
-              To exercise these rights, please contact us at privacy@oshamateminutes.com. We will respond to your request within 30 days.
+              To exercise these rights, please contact us at support@oshamateminutes.com. We will respond to your request within 30 days.
             </p>
           </section>
 
@@ -182,8 +182,7 @@ export default function PrivacyPolicy() {
               If you have any questions about this Privacy Policy or our data practices, please contact us:
             </p>
             <p className="text-muted-foreground mt-4">
-              <strong>Email:</strong> privacy@oshamateminutes.com<br />
-              <strong>Support:</strong> support@oshamateminutes.com<br />
+              <strong>Email:</strong> support@oshamateminutes.com<br />
               <strong>Address:</strong> OSHA Mate Minutes, LLC
             </p>
           </section>
