@@ -16,7 +16,7 @@ export default function PrivacyPolicy() {
 
       <main className="container mx-auto px-4 py-12 max-w-4xl">
         <h1 className="text-4xl font-bold mb-8">Privacy Policy</h1>
-        <p className="text-muted-foreground mb-8">Last updated: January 1, 2025</p>
+        <p className="text-muted-foreground mb-8">Last updated: January 10, 2025</p>
 
         <div className="prose prose-slate dark:prose-invert max-w-none space-y-8">
           <section>
@@ -141,6 +141,7 @@ export default function PrivacyPolicy() {
             </p>
             <ul className="list-disc pl-6 mt-4 space-y-2 text-muted-foreground">
               <li><strong>Stripe:</strong> Payment processing - <a href="https://stripe.com/privacy" className="text-primary hover:underline" target="_blank" rel="noopener noreferrer">Privacy Policy</a></li>
+              <li><strong>Google Analytics:</strong> We use Google Analytics to understand how visitors interact with our website. This service collects information such as how often users visit the site, what pages they visit, and what other sites they used prior to coming to our site. We use this information to improve our website and services. Google Analytics collects the IP address assigned to you on the date you visit our site, but not your name or other identifying information. Google's ability to use and share information collected by Google Analytics is restricted by the <a href="https://marketingplatform.google.com/about/analytics/terms/us/" className="text-primary hover:underline" target="_blank" rel="noopener noreferrer">Google Analytics Terms of Service</a> and <a href="https://policies.google.com/privacy" className="text-primary hover:underline" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.</li>
             </ul>
             <p className="text-muted-foreground leading-relaxed mt-4">
               We encourage you to review the privacy policies of any third-party services you interact with.
