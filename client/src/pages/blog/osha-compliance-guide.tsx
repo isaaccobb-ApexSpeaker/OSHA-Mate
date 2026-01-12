@@ -56,7 +56,7 @@ export default function OshaComplianceGuide() {
         </Link>
 
         <h1 className="text-2xl md:text-4xl font-bold text-[#1e3a5f] mb-4" data-testid="text-blog-title">
-          OSHA Compliance for Contractors: How to Stay Ahead in 2025
+          OSHA Compliance for Contractors: How to Stay Ahead in 2026
         </h1>
         
         <p className="text-gray-500 mb-8">
@@ -78,7 +78,7 @@ export default function OshaComplianceGuide() {
           </h2>
 
           <p>
-            In 2024, OSHA increased its maximum penalties to over <strong>$16,000 per serious violation</strong> and more than <strong>$160,000 for willful violations</strong>. For a small contracting business, even a single citation can be devastating.
+            In 2025, OSHA increased its maximum penalties to over <strong>$16,000 per serious violation</strong> and more than <strong>$160,000 for willful violations</strong>. For a small contracting business, even a single citation can be devastating.
           </p>
 
           <p>
