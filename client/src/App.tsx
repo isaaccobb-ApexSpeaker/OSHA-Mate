@@ -11,6 +11,7 @@ import TermsOfService from "@/pages/terms-of-service";
 import PrivacyPolicy from "@/pages/privacy-policy";
 import VerifyEmail from "@/pages/verify-email";
 import OshaComplianceGuide from "@/pages/blog/osha-compliance-guide";
+import OshaExpectations from "@/pages/blog/osha-expectations";
 
 function Router() {
   return (
@@ -20,6 +21,7 @@ function Router() {
       <Route path="/dashboard" component={Dashboard} />
       <Route path="/verify-email" component={VerifyEmail} />
       <Route path="/blog/osha-compliance-guide" component={OshaComplianceGuide} />
+      <Route path="/blog/osha-expectations" component={OshaExpectations} />
       <Route path="/terms" component={TermsOfService} />
       <Route path="/privacy" component={PrivacyPolicy} />
       <Route component={NotFound} />
