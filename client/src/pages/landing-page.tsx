@@ -515,6 +515,7 @@ export default function LandingPage() {
             <img src={logoImage} alt="OSHA Mate Minutes" className="h-10" />
           </div>
           <div className="flex gap-8 text-sm">
+            <Link href="/blog" className="hover:text-white transition-colors">Blog</Link>
             <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
             <span className="text-slate-300">Contact: support@oshamateminutes.com</span>
