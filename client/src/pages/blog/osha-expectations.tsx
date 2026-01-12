@@ -80,7 +80,7 @@ export default function OshaExpectations() {
             </p>
             <iframe 
               style={{ borderRadius: "12px" }}
-              src="https://open.spotify.com/embed/show/0l4veS6h8kDaVkHfLEfnxH?utm_source=generator&theme=0" 
+              src="https://open.spotify.com/embed/show/1MnRSFRRFAGuIBGoQxo5Bo?utm_source=generator&theme=0" 
               width="100%" 
               height="152" 
               frameBorder="0" 
