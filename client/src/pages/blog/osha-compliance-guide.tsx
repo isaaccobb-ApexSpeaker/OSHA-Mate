@@ -105,7 +105,7 @@ export default function OshaComplianceGuide() {
           </ul>
 
           {/* Podcast Section */}
-          <div className="bg-gray-50 border border-gray-200 rounded-lg p-6 my-8">
+          <div className="sticky top-4 z-40 bg-gray-50 border border-gray-200 rounded-lg p-6 my-8 shadow-md">
             <h3 className="text-lg font-bold text-[#1e3a5f] mb-3">Listen & Learn: OSHA Safety Podcast</h3>
             <p className="text-gray-600 text-sm mb-4">
               Want to dive deeper? Listen to the OH&S SafetyPod for expert insights on OSHA compliance, hazard prevention, and safety best practices for small businesses.
