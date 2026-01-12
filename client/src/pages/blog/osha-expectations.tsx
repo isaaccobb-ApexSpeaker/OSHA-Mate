@@ -73,6 +73,23 @@ export default function OshaExpectations() {
             Understanding what OSHA actually expects—and just as importantly, what it does not—can remove much of the fear and confusion surrounding workplace safety.
           </p>
 
+          <div className="bg-gray-50 border border-gray-200 rounded-lg p-6 my-8">
+            <h3 className="text-lg font-bold text-[#1e3a5f] mb-3">Listen & Learn: OSHA Safety Podcast</h3>
+            <p className="text-gray-600 text-sm mb-4">
+              Want to dive deeper? Listen to the OH&S SafetyPod for expert insights on OSHA compliance, hazard prevention, and safety best practices for small businesses.
+            </p>
+            <iframe 
+              style={{ borderRadius: "12px" }}
+              src="https://open.spotify.com/embed/show/0l4veS6h8kDaVkHfLEfnxH?utm_source=generator&theme=0" 
+              width="100%" 
+              height="152" 
+              frameBorder="0" 
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+              loading="lazy"
+              title="OH&S SafetyPod Podcast"
+            />
+          </div>
+
           <h2 className="text-xl md:text-2xl font-bold text-[#1e3a5f] mt-8 md:mt-10 mb-4">
             OSHA's Core Expectation: Communication, Not Perfection
           </h2>
