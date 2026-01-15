@@ -62,6 +62,21 @@ Preferred communication style: Simple, everyday language.
 - **Production**: esbuild bundles server, Vite builds client to `dist/public`
 - **Server Entry**: `server/index.ts` compiled to `dist/index.cjs`
 
+### AI Chatbot (SafetyBot)
+- **Provider**: OpenAI via Replit AI Integrations
+- **Model**: gpt-4o-mini for cost-effective responses
+- **Endpoint**: `/api/chat` (stateless, conversation history passed from client)
+- **System Prompt**: OSHA-focused assistant for compliance questions
+- **UI Component**: `client/src/components/SafetyBotChat.tsx`
+
+### SEO Optimization
+- **SEO Utility**: `client/src/lib/seo.tsx` with useSEO hook and JSON-LD schema components
+- **Structured Data**: Organization, Product, FAQ, BlogPosting, Breadcrumb, LocalBusiness, Website schemas
+- **Sitemap**: `public/sitemap.xml` with all public pages
+- **Robots**: `public/robots.txt` allowing all crawlers, blocking /dashboard and /auth
+- **Internal Linking**: RelatedArticles component cross-links blog posts
+- **Resource Links**: Links to official OSHA resources for authority
+
 ## External Dependencies
 
 ### Third-Party Services
