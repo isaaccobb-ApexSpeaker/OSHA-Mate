@@ -2,12 +2,36 @@ import { useState } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, CheckCircle, Calendar, FileText, Shield, Menu, X } from "lucide-react";
+import { useSEO, BlogPostSchema, BreadcrumbSchema } from "@/lib/seo";
+import { RelatedArticles, ResourceLinks } from "@/components/RelatedArticles";
 
 export default function OshaComplianceGuide() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  useSEO({
+    title: "OSHA Compliance Guide for Contractors 2026",
+    description: "Complete OSHA compliance guide for HVAC, roofing, and landscaping contractors. Learn requirements, avoid fines up to $160,000, and protect your crew.",
+    canonical: "https://oshamateminutes.com/blog/osha-compliance-guide",
+    keywords: "OSHA compliance guide, contractor safety requirements, HVAC OSHA, roofing safety, landscaping safety, OSHA penalties 2026",
+    type: "article",
+    publishedTime: "2025-01-15T00:00:00Z",
+    author: "OSHA Mate Minutes",
+  });
+
   return (
     <div className="min-h-screen bg-white">
+      <BlogPostSchema
+        title="OSHA Compliance for Contractors: How to Stay Ahead in 2026"
+        description="Complete OSHA compliance guide for HVAC, roofing, and landscaping contractors. Learn requirements and avoid costly fines."
+        url="https://oshamateminutes.com/blog/osha-compliance-guide"
+        datePublished="2025-01-15T00:00:00Z"
+        dateModified="2025-01-15T00:00:00Z"
+      />
+      <BreadcrumbSchema items={[
+        { name: "Home", url: "https://oshamateminutes.com/" },
+        { name: "Blog", url: "https://oshamateminutes.com/blog" },
+        { name: "OSHA Compliance Guide", url: "https://oshamateminutes.com/blog/osha-compliance-guide" },
+      ]} />
       <header className="bg-[#1e3a5f] text-white py-4">
         <div className="container mx-auto px-4 flex items-center justify-between">
           <Link href="/">
@@ -301,6 +325,9 @@ export default function OshaComplianceGuide() {
           <p className="text-lg font-medium text-[#1e3a5f]">
             Ready to make OSHA compliance simple? <Link href="/auth"><span className="underline cursor-pointer">Start your free trial today</span></Link> and get your first safety meeting minutes this Monday.
           </p>
+
+          <ResourceLinks />
+          <RelatedArticles currentUrl="/blog/osha-compliance-guide" />
         </div>
       </article>
 

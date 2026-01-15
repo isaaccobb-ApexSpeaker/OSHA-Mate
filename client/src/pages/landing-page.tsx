@@ -6,15 +6,53 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Mail, Clock, CheckCircle, FileText, Download, AlertTriangle, Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { SafetyBotChat } from "@/components/SafetyBotChat";
+import { 
+  useSEO, 
+  OrganizationSchema, 
+  ProductSchema, 
+  FAQSchema, 
+  LocalBusinessSchema,
+  WebsiteSchema 
+} from "@/lib/seo";
 import heroImage from "@assets/generated_images/professional_safety_meeting_minutes_pdf_on_desk_with_phone_notification.png";
 import logoImage from "@assets/generated_images/osha_mate_minutes_logo.png";
 import hvacImage from "@assets/stock_images/hvac_contractor_tech_b1df40d1.jpg";
 import rooferImage from "@assets/stock_images/roofer_construction__57041746.jpg";
 import landscaperImage from "@assets/stock_images/landscaper_gardener__773bd2ca.jpg";
 
+const faqItems = [
+  {
+    question: "What is OSHA Mate Minutes?",
+    answer: "OSHA Mate Minutes is an automated service that generates OSHA-compliant safety meeting minutes for home-service contractors like HVAC technicians, roofers, and landscapers. We deliver professional PDFs to your inbox every Monday at 6 AM."
+  },
+  {
+    question: "Do small contractors need safety meetings?",
+    answer: "Yes. While OSHA doesn't require formal written safety programs for businesses with 10 or fewer employees, documented safety meetings demonstrate due diligence, can lower insurance premiums, and protect you during inspections or liability claims."
+  },
+  {
+    question: "How much does OSHA Mate Minutes cost?",
+    answer: "We offer two plans: Single Site at $99/month (or $990/year) for one crew, and Multi-Crew at $149/month (or $1,490/year) for multiple teams. Both include a 14-day free trial with no credit card required."
+  },
+  {
+    question: "What topics do the safety minutes cover?",
+    answer: "Our safety minutes cover trade-specific hazards (falls, electrical, heat illness), seasonal topics (cold stress, holiday safety), and rotating OSHA-mandated subjects tailored to HVAC, roofing, landscaping, plumbing, and electrical trades."
+  },
+  {
+    question: "Is OSHA Mate Minutes veteran-owned?",
+    answer: "Yes, OSHA Mate Minutes is a proud veteran-owned business committed to helping fellow contractors maintain safe, compliant workplaces."
+  }
+];
+
 export default function LandingPage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [billingInterval, setBillingInterval] = useState<'month' | 'year'>('year');
+
+  useSEO({
+    title: "Automated OSHA Safety Meeting Minutes for Contractors",
+    description: "OSHA-compliant safety meeting minutes delivered weekly for HVAC, roofing, and landscaping contractors. Start your 14-day free trial. Veteran-owned.",
+    canonical: "https://oshamateminutes.com/",
+    keywords: "OSHA compliance, safety meeting minutes, contractor safety, HVAC safety, roofing safety, landscaping safety, toolbox talks",
+  });
 
   const fadeIn = {
     hidden: { opacity: 0, y: 20 },
@@ -33,6 +71,16 @@ export default function LandingPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background font-sans">
+      <OrganizationSchema />
+      <WebsiteSchema />
+      <LocalBusinessSchema />
+      <ProductSchema 
+        name="OSHA Mate Minutes - Single Site Plan"
+        description="Weekly OSHA-compliant safety meeting minutes for one crew. Perfect for small contractors."
+        price="99.00"
+        url="https://oshamateminutes.com/#pricing"
+      />
+      <FAQSchema items={faqItems} />
       {/* Navigation */}
       <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">

@@ -2,12 +2,36 @@ import { useState } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Menu, X } from "lucide-react";
+import { useSEO, BlogPostSchema, BreadcrumbSchema } from "@/lib/seo";
+import { RelatedArticles, ResourceLinks } from "@/components/RelatedArticles";
 
 export default function OshaExpectations() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  useSEO({
+    title: "What OSHA Expects From Small Contractors",
+    description: "Understand what OSHA really requires from small businesses with 10 or fewer employees. Clear guidance on compliance requirements and exemptions.",
+    canonical: "https://oshamateminutes.com/blog/osha-expectations",
+    keywords: "OSHA small business requirements, contractor OSHA compliance, small business safety, OSHA exemptions, 10 employee rule",
+    type: "article",
+    publishedTime: "2025-01-15T00:00:00Z",
+    author: "OSHA Mate Minutes",
+  });
+
   return (
     <div className="min-h-screen bg-white">
+      <BlogPostSchema
+        title="What OSHA Really Expects From Small Businesses (And What It Doesn't)"
+        description="Understanding OSHA requirements for small contractors with 10 or fewer employees."
+        url="https://oshamateminutes.com/blog/osha-expectations"
+        datePublished="2025-01-15T00:00:00Z"
+        dateModified="2025-01-15T00:00:00Z"
+      />
+      <BreadcrumbSchema items={[
+        { name: "Home", url: "https://oshamateminutes.com/" },
+        { name: "Blog", url: "https://oshamateminutes.com/blog" },
+        { name: "OSHA Expectations", url: "https://oshamateminutes.com/blog/osha-expectations" },
+      ]} />
       <header className="bg-[#1e3a5f] text-white py-4">
         <div className="container mx-auto px-4 flex items-center justify-between">
           <Link href="/">
@@ -317,6 +341,9 @@ export default function OshaExpectations() {
           <p className="text-lg font-medium text-[#1e3a5f]">
             Understanding what OSHA truly expects is the first step toward building a safer, more confident workplace.
           </p>
+
+          <ResourceLinks />
+          <RelatedArticles currentUrl="/blog/osha-expectations" />
         </div>
       </article>
 
