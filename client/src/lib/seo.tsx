@@ -37,6 +37,12 @@ export function useSEO({
       meta.content = content;
     };
 
+    const removeMeta = (name: string, isProperty = false) => {
+      const attr = isProperty ? "property" : "name";
+      const meta = document.querySelector(`meta[${attr}="${name}"]`);
+      if (meta) meta.remove();
+    };
+
     updateMeta("description", description);
     if (keywords) updateMeta("keywords", keywords);
     
@@ -56,6 +62,10 @@ export function useSEO({
       if (publishedTime) updateMeta("article:published_time", publishedTime, true);
       if (modifiedTime) updateMeta("article:modified_time", modifiedTime, true);
       if (author) updateMeta("article:author", author, true);
+    } else {
+      removeMeta("article:published_time", true);
+      removeMeta("article:modified_time", true);
+      removeMeta("article:author", true);
     }
 
     let link = document.querySelector('link[rel="canonical"]') as HTMLLinkElement;
@@ -80,7 +90,7 @@ interface OrganizationSchemaProps {
 export function OrganizationSchema({
   name = "OSHA Mate Minutes",
   url = "https://oshamateminutes.com",
-  logo = "https://oshamateminutes.com/logo.png",
+  logo = "https://oshamateminutes.com/attached_assets/generated_images/osha_mate_minutes_logo.png",
   description = "Automated OSHA-compliant safety meeting minutes for home-service contractors",
 }: OrganizationSchemaProps) {
   const schema = {
@@ -216,7 +226,7 @@ export function BlogPostSchema({
       name: "OSHA Mate Minutes",
       logo: {
         "@type": "ImageObject",
-        url: "https://oshamateminutes.com/logo.png",
+        url: "https://oshamateminutes.com/attached_assets/generated_images/osha_mate_minutes_logo.png",
       },
     },
     mainEntityOfPage: {
