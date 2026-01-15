@@ -8,6 +8,7 @@ import bcrypt from "bcryptjs";
 import crypto from "crypto";
 import { insertUserSchema } from "@shared/schema";
 import { fromZodError } from "zod-validation-error";
+import { registerChatRoutes } from "./replit_integrations/chat/routes";
 
 // Middleware to check if user is authenticated
 function isAuthenticated(req: any, res: any, next: any) {
@@ -326,6 +327,9 @@ export async function registerRoutes(
       res.status(500).json({ error: error.message });
     }
   });
+
+  // Register AI chat routes
+  registerChatRoutes(app);
 
   return httpServer;
 }

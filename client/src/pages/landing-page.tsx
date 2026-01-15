@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { Mail, Clock, CheckCircle, FileText, Download, AlertTriangle, Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { SafetyBotChat } from "@/components/SafetyBotChat";
 import heroImage from "@assets/generated_images/professional_safety_meeting_minutes_pdf_on_desk_with_phone_notification.png";
 import logoImage from "@assets/generated_images/osha_mate_minutes_logo.png";
 import hvacImage from "@assets/stock_images/hvac_contractor_tech_b1df40d1.jpg";
@@ -526,6 +527,8 @@ export default function LandingPage() {
           </div>
         </div>
       </footer>
+
+      <SafetyBotChat />
     </div>
   );
 }
