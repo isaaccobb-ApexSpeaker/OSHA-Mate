@@ -5,6 +5,24 @@ import { ArrowLeft, Menu, X, ArrowRight } from "lucide-react";
 
 const articles = [
   {
+    slug: "osha-small-contractors",
+    title: "OSHA Compliance for Small Contractors: Complete 2026 Guide",
+    description: "Everything small contractors need to know about OSHA compliance. Requirements for businesses under 25 employees, common violations, and how to stay compliant.",
+    readTime: "10 min read"
+  },
+  {
+    slug: "toolbox-talk-topics",
+    title: "52 Toolbox Talk Topics for Contractors (2026 List)",
+    description: "A full year of weekly safety meeting topics organized by season and trade. Never run out of ideas again.",
+    readTime: "12 min read"
+  },
+  {
+    slug: "safety-meeting-template",
+    title: "Safety Meeting Minutes Template: What Every Contractor Needs",
+    description: "Free template with essential elements for OSHA-compliant safety documentation. Includes what to include and common mistakes to avoid.",
+    readTime: "8 min read"
+  },
+  {
     slug: "osha-compliance-guide",
     title: "OSHA Compliance for Contractors: How to Stay Ahead in 2026",
     description: "A practical guide for HVAC, roofing, and landscaping contractors on staying compliant with OSHA regulations.",

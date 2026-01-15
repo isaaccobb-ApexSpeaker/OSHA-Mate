@@ -12,6 +12,9 @@ import PrivacyPolicy from "@/pages/privacy-policy";
 import VerifyEmail from "@/pages/verify-email";
 import OshaComplianceGuide from "@/pages/blog/osha-compliance-guide";
 import OshaExpectations from "@/pages/blog/osha-expectations";
+import OshaSmallContractors from "@/pages/blog/osha-small-contractors";
+import ToolboxTalkTopics from "@/pages/blog/toolbox-talk-topics";
+import SafetyMeetingTemplate from "@/pages/blog/safety-meeting-template";
 import BlogIndex from "@/pages/blog/index";
 
 function Router() {
@@ -24,6 +27,9 @@ function Router() {
       <Route path="/blog" component={BlogIndex} />
       <Route path="/blog/osha-compliance-guide" component={OshaComplianceGuide} />
       <Route path="/blog/osha-expectations" component={OshaExpectations} />
+      <Route path="/blog/osha-small-contractors" component={OshaSmallContractors} />
+      <Route path="/blog/toolbox-talk-topics" component={ToolboxTalkTopics} />
+      <Route path="/blog/safety-meeting-template" component={SafetyMeetingTemplate} />
       <Route path="/terms" component={TermsOfService} />
       <Route path="/privacy" component={PrivacyPolicy} />
       <Route component={NotFound} />

@@ -11,6 +11,24 @@ interface Article {
 
 const articles: Article[] = [
   {
+    title: "OSHA Compliance for Small Contractors: Complete 2026 Guide",
+    description: "Everything small contractors need to know about OSHA compliance requirements and common violations.",
+    url: "/blog/osha-small-contractors",
+    category: "Compliance",
+  },
+  {
+    title: "52 Toolbox Talk Topics for Contractors",
+    description: "A full year of weekly safety meeting topics organized by season and trade.",
+    url: "/blog/toolbox-talk-topics",
+    category: "Safety Meetings",
+  },
+  {
+    title: "Safety Meeting Minutes Template",
+    description: "Free template with essential elements for OSHA-compliant safety documentation.",
+    url: "/blog/safety-meeting-template",
+    category: "Templates",
+  },
+  {
     title: "The Complete OSHA Compliance Guide for Small Contractors",
     description: "Everything you need to know about keeping your crew safe and avoiding costly fines.",
     url: "/blog/osha-compliance-guide",
