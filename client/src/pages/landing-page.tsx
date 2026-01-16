@@ -87,8 +87,11 @@ export default function LandingPage() {
       {/* Navigation */}
       <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-          <div className="flex items-center">
+          <div className="flex items-center gap-4">
             <img src={logoImage} alt="OSHA Mate Minutes" className="h-10 md:h-12" />
+            <div className="border-l pl-4 border-border">
+              <LanguageSwitcher />
+            </div>
           </div>
           
           {/* Desktop Navigation */}
@@ -98,20 +101,22 @@ export default function LandingPage() {
             <Link href="/blog/osha-compliance-guide">
               <span className="text-sm font-medium hover:text-primary transition-colors cursor-pointer">{t('nav.blog')}</span>
             </Link>
-            <LanguageSwitcher />
             <Link href="/auth">
               <Button size="sm" className="font-bold uppercase tracking-wide">{t('nav.startFreeTrial')}</Button>
             </Link>
           </nav>
 
           {/* Mobile Menu Button */}
-          <button 
-            className="md:hidden p-2"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            data-testid="button-mobile-menu"
-          >
-            {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
+          <div className="md:hidden flex items-center gap-2">
+            <LanguageSwitcher />
+            <button 
+              className="p-2"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              data-testid="button-mobile-menu"
+            >
+              {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
+          </div>
         </div>
 
         {/* Mobile Menu */}
@@ -146,9 +151,6 @@ export default function LandingPage() {
                     {t('nav.blog')}
                   </span>
                 </Link>
-                <div className="py-2">
-                  <LanguageSwitcher />
-                </div>
                 <Link href="/auth">
                   <Button className="w-full font-bold uppercase tracking-wide mt-2">
                     {t('nav.startFreeTrial')}
