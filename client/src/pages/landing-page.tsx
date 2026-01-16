@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "wouter";
 import { useTranslation } from "react-i18next";
+import i18n from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
@@ -89,9 +90,14 @@ export default function LandingPage() {
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           <div className="flex items-center gap-4">
             <img src={logoImage} alt="OSHA Mate Minutes" className="h-10 md:h-12" />
-            <div className="border-l pl-4 border-border">
-              <LanguageSwitcher />
-            </div>
+            <button 
+              onClick={() => i18n.changeLanguage(i18n.language === 'es' ? 'en' : 'es')}
+              className="hidden sm:flex items-center gap-1.5 bg-secondary/10 hover:bg-secondary/20 text-secondary-foreground px-3 py-1.5 rounded-full text-sm font-medium transition-colors border border-secondary/20"
+              data-testid="button-espanol-quick"
+            >
+              <span>🇪🇸</span>
+              <span>{i18n.language === 'es' ? 'English' : 'Español'}</span>
+            </button>
           </div>
           
           {/* Desktop Navigation */}
@@ -108,7 +114,14 @@ export default function LandingPage() {
 
           {/* Mobile Menu Button */}
           <div className="md:hidden flex items-center gap-2">
-            <LanguageSwitcher />
+            <button 
+              onClick={() => i18n.changeLanguage(i18n.language === 'es' ? 'en' : 'es')}
+              className="flex items-center gap-1 bg-secondary/10 text-secondary-foreground px-2 py-1 rounded-full text-xs font-medium border border-secondary/20"
+              data-testid="button-espanol-mobile"
+            >
+              <span>🇪🇸</span>
+              <span>{i18n.language === 'es' ? 'EN' : 'ES'}</span>
+            </button>
             <button 
               className="p-2"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
