@@ -77,6 +77,14 @@ Preferred communication style: Simple, everyday language.
 - **Internal Linking**: RelatedArticles component cross-links blog posts
 - **Resource Links**: Links to official OSHA resources for authority
 
+### Multi-Language Support (i18n)
+- **Library**: react-i18next with i18next-browser-languagedetector
+- **Languages**: English (default) and Spanish
+- **Configuration**: `client/src/lib/i18n.ts`
+- **Translation Files**: `client/src/locales/en.json` and `client/src/locales/es.json`
+- **Language Switcher**: Prominent "Español" button next to logo for easy access
+- **Persistence**: Language preference saved to localStorage
+
 ## External Dependencies
 
 ### Third-Party Services
