@@ -1,0 +1,106 @@
+{
+  "nav": {
+    "home": "Home",
+    "blog": "Blog",
+    "pricing": "Pricing",
+    "startFreeTrial": "Start Free Trial",
+    "login": "Log In",
+    "dashboard": "Dashboard",
+    "logout": "Log Out"
+  },
+  "hero": {
+    "title": "OSHA Compliance for Small Businesses —",
+    "titleHighlight": "Done in Minutes, Not Hours.",
+    "subtitle": "Weekly safety meeting minutes, auto-generated and delivered to your inbox every Monday at 6 AM. Stay compliant. Protect your crew. Focus on what you do best.",
+    "cta": "Start Your Free Trial",
+    "ctaSubtext": "14-day free trial • No credit card required"
+  },
+  "features": {
+    "sectionTitle": "Everything You Need for OSHA Compliance",
+    "sectionSubtitle": "Stop worrying about safety documentation. We handle it for you.",
+    "weeklyMinutes": {
+      "title": "Weekly Safety Minutes",
+      "description": "Professionally written, OSHA-compliant safety meeting content delivered every Monday at 6 AM."
+    },
+    "tradeSpecific": {
+      "title": "Trade-Specific Topics",
+      "description": "Content tailored for HVAC, roofing, landscaping, plumbing, electrical, and general construction."
+    },
+    "documentation": {
+      "title": "Ready Documentation",
+      "description": "PDF format with signature lines. Print, sign, and file — your paper trail is covered."
+    },
+    "seasonal": {
+      "title": "Seasonal Relevance",
+      "description": "Heat illness in summer, cold stress in winter. Topics that match real jobsite hazards."
+    }
+  },
+  "pricing": {
+    "sectionTitle": "Simple, Transparent Pricing",
+    "sectionSubtitle": "Choose the plan that fits your business. Both include a 14-day free trial.",
+    "monthly": "Monthly",
+    "annual": "Annual",
+    "savePercent": "Save 17%",
+    "perMonth": "/month",
+    "perYear": "/year",
+    "billedAnnually": "billed annually",
+    "startTrial": "Start Free Trial",
+    "singleSite": {
+      "name": "Single Site",
+      "description": "Perfect for individual contractors",
+      "feature1": "1 Email Recipient",
+      "feature2": "Weekly Safety Minutes",
+      "feature3": "PDF Downloads",
+      "feature4": "Trade-Specific Content"
+    },
+    "multiCrew": {
+      "name": "Multi-Crew",
+      "popular": "Most Popular",
+      "description": "For growing businesses with multiple teams",
+      "feature1": "Up to 5 Email Recipients",
+      "feature2": "Everything in Single Site",
+      "feature3": "Priority Support",
+      "feature4": "Custom Company Branding"
+    }
+  },
+  "testimonials": {
+    "sectionTitle": "Trusted by Contractors Nationwide",
+    "quote1": "Finally, something that actually makes OSHA compliance easy. Monday mornings just got a lot less stressful.",
+    "author1": "Mike R., HVAC Contractor",
+    "quote2": "The seasonal topics are spot-on. Heat illness training in July, ladder safety in fall — it's like they know my jobsite.",
+    "author2": "Sarah T., Roofing Company Owner",
+    "quote3": "At $99 a month, it pays for itself if it prevents just one OSHA fine. The peace of mind is worth way more.",
+    "author3": "James L., Landscaping Business"
+  },
+  "cta": {
+    "title": "Ready to Simplify Your Safety Compliance?",
+    "subtitle": "Join hundreds of contractors who start every week with peace of mind.",
+    "button": "Start Your 14-Day Free Trial",
+    "subtext": "No credit card required • Cancel anytime"
+  },
+  "footer": {
+    "copyright": "© 2025 OSHA Mate Minutes. All rights reserved.",
+    "terms": "Terms of Service",
+    "privacy": "Privacy Policy",
+    "veteranOwned": "Veteran-Owned Business"
+  },
+  "auth": {
+    "welcomeBack": "Welcome Back",
+    "getStarted": "Get Started",
+    "signInSubtitle": "Sign in to access your safety minutes",
+    "signUpSubtitle": "Create an account to automate your safety compliance",
+    "email": "Email",
+    "password": "Password",
+    "companyName": "Company Name",
+    "signIn": "Sign In",
+    "signUp": "Sign Up",
+    "noAccount": "Don't have an account?",
+    "haveAccount": "Already have an account?",
+    "signUpLink": "Sign up",
+    "signInLink": "Sign in"
+  },
+  "languageSwitcher": {
+    "english": "English",
+    "spanish": "Español"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "blog": "Blog",
+    "pricing": "Precios",
+    "startFreeTrial": "Prueba Gratis",
+    "login": "Iniciar Sesión",
+    "dashboard": "Panel",
+    "logout": "Cerrar Sesión"
+  },
+  "hero": {
+    "title": "Cumplimiento de OSHA para Pequeñas Empresas —",
+    "titleHighlight": "Listo en Minutos, No en Horas.",
+    "subtitle": "Actas de reuniones de seguridad semanales, generadas automáticamente y enviadas a su correo cada lunes a las 6 AM. Manténgase en cumplimiento. Proteja a su equipo. Enfóquese en lo que mejor sabe hacer.",
+    "cta": "Comience Su Prueba Gratis",
+    "ctaSubtext": "14 días de prueba gratis • No se requiere tarjeta de crédito"
+  },
+  "features": {
+    "sectionTitle": "Todo lo que Necesita para el Cumplimiento de OSHA",
+    "sectionSubtitle": "Deje de preocuparse por la documentación de seguridad. Nosotros nos encargamos.",
+    "weeklyMinutes": {
+      "title": "Actas de Seguridad Semanales",
+      "description": "Contenido de reuniones de seguridad escrito profesionalmente y en cumplimiento con OSHA, entregado cada lunes a las 6 AM."
+    },
+    "tradeSpecific": {
+      "title": "Temas Específicos por Oficio",
+      "description": "Contenido adaptado para HVAC, techado, jardinería, plomería, electricidad y construcción general."
+    },
+    "documentation": {
+      "title": "Documentación Lista",
+      "description": "Formato PDF con líneas para firmas. Imprima, firme y archive — su registro está cubierto."
+    },
+    "seasonal": {
+      "title": "Relevancia Estacional",
+      "description": "Enfermedades por calor en verano, estrés por frío en invierno. Temas que coinciden con los peligros reales del sitio de trabajo."
+    }
+  },
+  "pricing": {
+    "sectionTitle": "Precios Simples y Transparentes",
+    "sectionSubtitle": "Elija el plan que se adapte a su negocio. Ambos incluyen 14 días de prueba gratis.",
+    "monthly": "Mensual",
+    "annual": "Anual",
+    "savePercent": "Ahorre 17%",
+    "perMonth": "/mes",
+    "perYear": "/año",
+    "billedAnnually": "facturado anualmente",
+    "startTrial": "Comience Prueba Gratis",
+    "singleSite": {
+      "name": "Sitio Único",
+      "description": "Perfecto para contratistas individuales",
+      "feature1": "1 Destinatario de Correo",
+      "feature2": "Actas de Seguridad Semanales",
+      "feature3": "Descargas en PDF",
+      "feature4": "Contenido Específico por Oficio"
+    },
+    "multiCrew": {
+      "name": "Multi-Equipo",
+      "popular": "Más Popular",
+      "description": "Para negocios en crecimiento con múltiples equipos",
+      "feature1": "Hasta 5 Destinatarios de Correo",
+      "feature2": "Todo en Sitio Único",
+      "feature3": "Soporte Prioritario",
+      "feature4": "Marca Personalizada de Empresa"
+    }
+  },
+  "testimonials": {
+    "sectionTitle": "Confiado por Contratistas en Todo el País",
+    "quote1": "Finalmente, algo que realmente hace fácil el cumplimiento de OSHA. Los lunes por la mañana se volvieron mucho menos estresantes.",
+    "author1": "Mike R., Contratista de HVAC",
+    "quote2": "Los temas estacionales son perfectos. Capacitación sobre enfermedades por calor en julio, seguridad en escaleras en otoño — es como si conocieran mi sitio de trabajo.",
+    "author2": "Sarah T., Dueña de Compañía de Techado",
+    "quote3": "A $99 al mes, se paga solo si previene una sola multa de OSHA. La tranquilidad vale mucho más.",
+    "author3": "James L., Negocio de Jardinería"
+  },
+  "cta": {
+    "title": "¿Listo para Simplificar su Cumplimiento de Seguridad?",
+    "subtitle": "Únase a cientos de contratistas que comienzan cada semana con tranquilidad.",
+    "button": "Comience Su Prueba Gratis de 14 Días",
+    "subtext": "No se requiere tarjeta de crédito • Cancele cuando quiera"
+  },
+  "footer": {
+    "copyright": "© 2025 OSHA Mate Minutes. Todos los derechos reservados.",
+    "terms": "Términos de Servicio",
+    "privacy": "Política de Privacidad",
+    "veteranOwned": "Negocio de Veteranos"
+  },
+  "auth": {
+    "welcomeBack": "Bienvenido de Nuevo",
+    "getStarted": "Comenzar",
+    "signInSubtitle": "Inicie sesión para acceder a sus actas de seguridad",
+    "signUpSubtitle": "Cree una cuenta para automatizar su cumplimiento de seguridad",
+    "email": "Correo Electrónico",
+    "password": "Contraseña",
+    "companyName": "Nombre de la Empresa",
+    "signIn": "Iniciar Sesión",
+    "signUp": "Registrarse",
+    "noAccount": "¿No tiene una cuenta?",
+    "haveAccount": "¿Ya tiene una cuenta?",
+    "signUpLink": "Regístrese",
+    "signInLink": "Inicie sesión"
+  },
+  "languageSwitcher": {
+    "english": "English",
+    "spanish": "Español"
+  }
+}
