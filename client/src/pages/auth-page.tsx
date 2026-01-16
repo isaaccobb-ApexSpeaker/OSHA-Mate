@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -8,12 +9,14 @@ import { Loader2 } from "lucide-react";
 import logoImage from "@assets/3416FCD8-9100-4575-8C62-54DAB94F5BC2_1767122133571.png";
 import { signup, login } from "@/lib/api";
 import { useToast } from "@/hooks/use-toast";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
 export default function AuthPage() {
   const [, setLocation] = useLocation();
   const [isLogin, setIsLogin] = useState(true);
   const [loading, setLoading] = useState(false);
   const { toast } = useToast();
+  const { t } = useTranslation();
 
   const [formData, setFormData] = useState({
     email: "",
@@ -69,25 +72,28 @@ export default function AuthPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-900 p-4">
+      <div className="absolute top-4 right-4">
+        <LanguageSwitcher />
+      </div>
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
           <div className="flex justify-center mb-4">
             <img src={logoImage} alt="OSHA Mate Notes" className="h-16" />
           </div>
           <CardTitle className="text-2xl">
-            {isLogin ? "Welcome Back" : "Get Started"}
+            {isLogin ? t('auth.welcomeBack') : t('auth.getStarted')}
           </CardTitle>
           <CardDescription>
             {isLogin
-              ? "Sign in to access your safety minutes"
-              : "Create an account to automate your safety compliance"}
+              ? t('auth.signInSubtitle')
+              : t('auth.signUpSubtitle')}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
             {!isLogin && (
               <div className="space-y-2">
-                <Label htmlFor="companyName">Company Name (Optional)</Label>
+                <Label htmlFor="companyName">{t('auth.companyName')} (Optional)</Label>
                 <Input
                   id="companyName"
                   data-testid="input-company-name"
@@ -100,7 +106,7 @@ export default function AuthPage() {
               </div>
             )}
             <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email">{t('auth.email')}</Label>
               <Input
                 id="email"
                 type="email"
@@ -119,7 +125,7 @@ export default function AuthPage() {
               )}
             </div>
             <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
+              <Label htmlFor="password">{t('auth.password')}</Label>
               <Input
                 id="password"
                 type="password"
@@ -153,9 +159,9 @@ export default function AuthPage() {
                   Processing...
                 </>
               ) : isLogin ? (
-                "Sign In"
+                t('auth.signIn')
               ) : (
-                "Create Account"
+                t('auth.signUp')
               )}
             </Button>
           </form>
@@ -167,7 +173,7 @@ export default function AuthPage() {
               className="text-sm text-muted-foreground hover:text-primary transition-colors"
               data-testid="toggle-auth-mode"
             >
-              {isLogin ? "Don't have an account? Sign up" : "Already have an account? Sign in"}
+              {isLogin ? t('auth.noAccount') + ' ' + t('auth.signUpLink') : t('auth.haveAccount') + ' ' + t('auth.signInLink')}
             </button>
           </div>
         </CardContent>

@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { Link } from "wouter";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { Mail, Clock, CheckCircle, FileText, Download, AlertTriangle, Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { SafetyBotChat } from "@/components/SafetyBotChat";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { 
   useSEO, 
   OrganizationSchema, 
@@ -46,6 +48,7 @@ const faqItems = [
 export default function LandingPage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [billingInterval, setBillingInterval] = useState<'month' | 'year'>('year');
+  const { t } = useTranslation();
 
   useSEO({
     title: "Automated OSHA Safety Meeting Minutes for Contractors",
@@ -91,12 +94,13 @@ export default function LandingPage() {
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-6">
             <a href="#how-it-works" className="text-sm font-medium hover:text-primary transition-colors">How it Works</a>
-            <a href="#pricing" className="text-sm font-medium hover:text-primary transition-colors">Pricing</a>
+            <a href="#pricing" className="text-sm font-medium hover:text-primary transition-colors">{t('nav.pricing')}</a>
             <Link href="/blog/osha-compliance-guide">
-              <span className="text-sm font-medium hover:text-primary transition-colors cursor-pointer">Blog</span>
+              <span className="text-sm font-medium hover:text-primary transition-colors cursor-pointer">{t('nav.blog')}</span>
             </Link>
+            <LanguageSwitcher />
             <Link href="/auth">
-              <Button size="sm" className="font-bold uppercase tracking-wide">Get Started</Button>
+              <Button size="sm" className="font-bold uppercase tracking-wide">{t('nav.startFreeTrial')}</Button>
             </Link>
           </nav>
 
@@ -132,19 +136,22 @@ export default function LandingPage() {
                   className="text-base font-medium py-2 hover:text-primary transition-colors"
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  Pricing
+                  {t('nav.pricing')}
                 </a>
                 <Link href="/blog/osha-compliance-guide">
                   <span 
                     className="text-base font-medium py-2 hover:text-primary transition-colors block cursor-pointer"
                     onClick={() => setMobileMenuOpen(false)}
                   >
-                    Blog
+                    {t('nav.blog')}
                   </span>
                 </Link>
+                <div className="py-2">
+                  <LanguageSwitcher />
+                </div>
                 <Link href="/auth">
                   <Button className="w-full font-bold uppercase tracking-wide mt-2">
-                    Get Started
+                    {t('nav.startFreeTrial')}
                   </Button>
                 </Link>
               </nav>
@@ -169,23 +176,22 @@ export default function LandingPage() {
                   OSHA Compliant Safety Minutes
                 </div>
                 <h1 className="text-4xl md:text-6xl font-heading font-bold leading-tight mb-6">
-                  OSHA Compliance for Small Businesses — <br />
-                  <span className="text-primary">Done in Minutes, Not Hours.</span>
+                  {t('hero.title')} <br />
+                  <span className="text-primary">{t('hero.titleHighlight')}</span>
                 </h1>
                 <p className="text-xl text-muted-foreground mb-8 leading-relaxed max-w-lg">
-                  Stop overpaying for bloated SaaS. Get a legally compliant, 1-page safety meeting PDF emailed to you every Monday morning at 6 AM.
+                  {t('hero.subtitle')}
                 </p>
                 
                 <div className="flex flex-col sm:flex-row gap-4 max-w-md">
                   <Link href="/auth" className="w-full">
                     <Button size="lg" className="h-12 px-8 text-lg font-bold uppercase w-full" data-testid="button-get-started-hero">
-                      Start Free Trial
+                      {t('hero.cta')}
                     </Button>
                   </Link>
                 </div>
                 <p className="mt-4 text-sm text-muted-foreground flex items-center gap-2">
-                  <CheckCircle className="h-4 w-4 text-green-500" /> No credit card required
-                  <CheckCircle className="h-4 w-4 text-green-500 ml-4" /> Cancel anytime
+                  <CheckCircle className="h-4 w-4 text-green-500" /> {t('hero.ctaSubtext')}
                 </p>
               </motion.div>
               
