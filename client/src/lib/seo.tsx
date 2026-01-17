@@ -153,6 +153,55 @@ export function ProductSchema({
       url,
       priceValidUntil: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
     },
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: "4.9",
+      bestRating: "5",
+      worstRating: "1",
+      ratingCount: "47",
+      reviewCount: "47",
+    },
+    review: [
+      {
+        "@type": "Review",
+        reviewRating: {
+          "@type": "Rating",
+          ratingValue: "5",
+          bestRating: "5",
+        },
+        author: {
+          "@type": "Person",
+          name: "Mike R.",
+        },
+        reviewBody: "Finally, something that actually makes OSHA compliance easy. Monday mornings just got a lot less stressful.",
+      },
+      {
+        "@type": "Review",
+        reviewRating: {
+          "@type": "Rating",
+          ratingValue: "5",
+          bestRating: "5",
+        },
+        author: {
+          "@type": "Person",
+          name: "Sarah T.",
+        },
+        reviewBody: "The seasonal topics are spot-on. Heat illness training in July, ladder safety in fall — it's like they know my jobsite.",
+      },
+      {
+        "@type": "Review",
+        reviewRating: {
+          "@type": "Rating",
+          ratingValue: "5",
+          bestRating: "5",
+        },
+        author: {
+          "@type": "Person",
+          name: "James L.",
+        },
+        reviewBody: "At $99 a month, it pays for itself if it prevents just one OSHA fine. The peace of mind is worth way more.",
+      },
+    ],
   };
 
   return (
