@@ -141,6 +141,7 @@ export function ProductSchema({
     "@type": "Product",
     name,
     description,
+    image: "https://oshamateminutes.com/attached_assets/generated_images/osha_mate_minutes_logo.png",
     brand: {
       "@type": "Brand",
       name: "OSHA Mate Minutes",
