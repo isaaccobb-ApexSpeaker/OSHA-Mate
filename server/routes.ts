@@ -230,7 +230,7 @@ export async function registerRoutes(
       const session = await stripeService.createCheckoutSession(
         customerId,
         priceId,
-        `${baseUrl}/dashboard?checkout=success`,
+        `${baseUrl}/thank-you`,
         `${baseUrl}/dashboard?checkout=canceled`
       );
 

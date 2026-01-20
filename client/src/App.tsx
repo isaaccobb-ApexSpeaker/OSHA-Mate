@@ -10,6 +10,7 @@ import AuthPage from "@/pages/auth-page";
 import TermsOfService from "@/pages/terms-of-service";
 import PrivacyPolicy from "@/pages/privacy-policy";
 import VerifyEmail from "@/pages/verify-email";
+import ThankYou from "@/pages/thank-you";
 import OshaComplianceGuide from "@/pages/blog/osha-compliance-guide";
 import OshaExpectations from "@/pages/blog/osha-expectations";
 import OshaSmallContractors from "@/pages/blog/osha-small-contractors";
@@ -24,6 +25,7 @@ function Router() {
       <Route path="/auth" component={AuthPage} />
       <Route path="/dashboard" component={Dashboard} />
       <Route path="/verify-email" component={VerifyEmail} />
+      <Route path="/thank-you" component={ThankYou} />
       <Route path="/blog" component={BlogIndex} />
       <Route path="/blog/osha-compliance-guide" component={OshaComplianceGuide} />
       <Route path="/blog/osha-expectations" component={OshaExpectations} />
