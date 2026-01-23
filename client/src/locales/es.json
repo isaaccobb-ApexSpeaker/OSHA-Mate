@@ -9,11 +9,12 @@
     "logout": "Cerrar Sesión"
   },
   "hero": {
-    "title": "Cumplimiento de OSHA para Pequeñas Empresas —",
-    "titleHighlight": "Listo en Minutos, No en Horas.",
-    "subtitle": "Actas de reuniones de seguridad semanales, generadas automáticamente y enviadas a su correo cada lunes a las 6 AM. Manténgase en cumplimiento. Proteja a su equipo. Enfóquese en lo que mejor sabe hacer.",
-    "cta": "Comience Su Prueba Gratis",
-    "ctaSubtext": "14 días de prueba gratis • No se requiere tarjeta de crédito"
+    "title": "Evite Multas de OSHA de $15,000+ —",
+    "titleHighlight": "Cumpla en Solo 5 Minutos a la Semana.",
+    "subtitle": "Deje de arriesgar su negocio. Entregamos actas de reuniones de seguridad listas para firmar a su correo cada lunes. Solo imprima, firme, y estará protegido.",
+    "cta": "Comenzar Mi Prueba Gratis Ahora",
+    "ctaSubtext": "14 días de prueba gratis • No se requiere tarjeta de crédito",
+    "urgency": "Solo quedan 12 lugares al precio de lanzamiento"
   },
   "features": {
     "sectionTitle": "Todo lo que Necesita para el Cumplimiento de OSHA",

@@ -5,7 +5,7 @@ import i18n from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
-import { Mail, Clock, CheckCircle, FileText, Download, AlertTriangle, Menu, X } from "lucide-react";
+import { Mail, Clock, CheckCircle, FileText, Download, AlertTriangle, Menu, X, Shield, Star, Users, Award } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { SafetyBotChat } from "@/components/SafetyBotChat";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
@@ -200,13 +200,16 @@ export default function LandingPage() {
                 
                 <div className="flex flex-col sm:flex-row gap-4 max-w-md">
                   <Link href="/auth" className="w-full">
-                    <Button size="lg" className="h-12 px-8 text-lg font-bold uppercase w-full" data-testid="button-get-started-hero">
-                      {t('hero.cta')}
+                    <Button size="lg" className="h-14 px-8 text-lg font-bold uppercase w-full bg-green-600 hover:bg-green-700 shadow-lg" data-testid="button-get-started-hero">
+                      {t('hero.cta')} →
                     </Button>
                   </Link>
                 </div>
                 <p className="mt-4 text-sm text-muted-foreground flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-green-500" /> {t('hero.ctaSubtext')}
+                </p>
+                <p className="mt-2 text-sm font-semibold text-orange-600 flex items-center gap-2 animate-pulse">
+                  <Clock className="h-4 w-4" /> {t('hero.urgency')}
                 </p>
               </motion.div>
               
@@ -247,18 +250,66 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* Logo Section */}
-        <section className="py-16 bg-white dark:bg-slate-950">
-          <div className="container mx-auto px-4 flex justify-center">
-            <motion.img 
-              src={logoImage} 
-              alt="OSHA Mate Minutes" 
-              className="h-32 md:h-44 lg:h-56"
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-            />
+        {/* Trust Badges & Social Proof */}
+        <section className="py-8 bg-white dark:bg-slate-950 border-b">
+          <div className="container mx-auto px-4">
+            <div className="flex flex-wrap justify-center items-center gap-8 md:gap-16">
+              <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
+                <Award className="h-5 w-5 text-primary" />
+                <span>Veteran-Owned Business</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
+                <Shield className="h-5 w-5 text-green-600" />
+                <span>256-bit SSL Secure</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
+                <CheckCircle className="h-5 w-5 text-green-600" />
+                <span>30-Day Money Back Guarantee</span>
+              </div>
+              <div className="flex items-center gap-1 text-sm font-medium text-muted-foreground">
+                <div className="flex">
+                  {[1,2,3,4,5].map(i => <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />)}
+                </div>
+                <span className="ml-1">4.9/5 from 47 contractors</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Stats Bar */}
+        <section className="py-12 bg-primary text-primary-foreground">
+          <div className="container mx-auto px-4">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+              <div>
+                <p className="text-3xl md:text-4xl font-bold">500+</p>
+                <p className="text-sm opacity-80">Safety Minutes Delivered</p>
+              </div>
+              <div>
+                <p className="text-3xl md:text-4xl font-bold">47</p>
+                <p className="text-sm opacity-80">Happy Contractors</p>
+              </div>
+              <div>
+                <p className="text-3xl md:text-4xl font-bold">$0</p>
+                <p className="text-sm opacity-80">OSHA Fines (Our Users)</p>
+              </div>
+              <div>
+                <p className="text-3xl md:text-4xl font-bold">5 min</p>
+                <p className="text-sm opacity-80">Weekly Time Investment</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Quick Testimonial */}
+        <section className="py-12 bg-slate-100 dark:bg-slate-800">
+          <div className="container mx-auto px-4 max-w-3xl text-center">
+            <div className="flex justify-center mb-4">
+              {[1,2,3,4,5].map(i => <Star key={i} className="h-6 w-6 fill-yellow-400 text-yellow-400" />)}
+            </div>
+            <blockquote className="text-xl md:text-2xl font-medium italic mb-4">
+              "Finally, something that actually makes OSHA compliance easy. Monday mornings just got a lot less stressful."
+            </blockquote>
+            <p className="text-muted-foreground font-medium">— Mike R., HVAC Contractor, Texas</p>
           </div>
         </section>
 

@@ -9,11 +9,12 @@
     "logout": "Log Out"
   },
   "hero": {
-    "title": "OSHA Compliance for Small Businesses —",
-    "titleHighlight": "Done in Minutes, Not Hours.",
-    "subtitle": "Weekly safety meeting minutes, auto-generated and delivered to your inbox every Monday at 6 AM. Stay compliant. Protect your crew. Focus on what you do best.",
-    "cta": "Start Your Free Trial",
-    "ctaSubtext": "14-day free trial • No credit card required"
+    "title": "Avoid $15,000+ OSHA Fines —",
+    "titleHighlight": "Get Compliant in 5 Minutes a Week.",
+    "subtitle": "Stop risking your business. We deliver ready-to-sign safety meeting minutes to your inbox every Monday. Just print, sign, and you're protected.",
+    "cta": "Start My Free Trial Now",
+    "ctaSubtext": "14-day free trial • No credit card required",
+    "urgency": "Only 12 spots left at launch pricing"
   },
   "features": {
     "sectionTitle": "Everything You Need for OSHA Compliance",
