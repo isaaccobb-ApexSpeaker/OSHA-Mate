@@ -176,73 +176,123 @@ export default function LandingPage() {
       </header>
 
       <main className="flex-1">
-        {/* Hero Section */}
-        <section className="py-20 md:py-32 overflow-hidden bg-slate-50 dark:bg-slate-900 border-b">
-          <div className="container mx-auto px-4">
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
+        {/* Hero Section - Bold Gradient Design */}
+        <section className="relative py-16 md:py-24 lg:py-36 overflow-hidden">
+          {/* Animated gradient background */}
+          <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900"></div>
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-orange-500/20 via-transparent to-transparent"></div>
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_var(--tw-gradient-stops))] from-blue-500/20 via-transparent to-transparent"></div>
+          
+          {/* Floating orbs - hidden on mobile for performance */}
+          <motion.div 
+            className="hidden md:block absolute top-20 right-[20%] w-48 md:w-72 h-48 md:h-72 bg-orange-500/30 rounded-full blur-3xl"
+            animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.5, 0.3] }}
+            transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+          />
+          <motion.div 
+            className="hidden md:block absolute bottom-20 left-[10%] w-64 md:w-96 h-64 md:h-96 bg-blue-500/20 rounded-full blur-3xl"
+            animate={{ scale: [1.2, 1, 1.2], opacity: [0.2, 0.4, 0.2] }}
+            transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+          />
+          
+          <div className="container mx-auto px-4 relative z-10">
+            <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
               <motion.div 
                 initial="hidden"
                 animate="visible"
                 variants={fadeIn}
-                className="max-w-2xl"
+                className="max-w-2xl text-center lg:text-left"
               >
-                <div className="inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-sm font-medium text-primary mb-6">
-                  <span className="flex h-2 w-2 rounded-full bg-primary mr-2"></span>
+                <motion.div 
+                  className="inline-flex items-center rounded-full border border-orange-400/40 bg-orange-500/20 px-3 md:px-4 py-1.5 md:py-2 text-xs md:text-sm font-bold text-orange-300 mb-6 md:mb-8 backdrop-blur-sm"
+                  animate={{ boxShadow: ["0 0 20px rgba(249, 115, 22, 0.3)", "0 0 40px rgba(249, 115, 22, 0.5)", "0 0 20px rgba(249, 115, 22, 0.3)"] }}
+                  transition={{ duration: 2, repeat: Infinity }}
+                >
+                  <span className="flex h-2 w-2 rounded-full bg-orange-400 mr-2 animate-pulse"></span>
                   OSHA Compliant Safety Minutes
-                </div>
-                <h1 className="text-4xl md:text-6xl font-heading font-bold leading-tight mb-6">
+                </motion.div>
+                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-heading font-black leading-[1.1] mb-6 md:mb-8 text-white">
                   {t('hero.title')} <br />
-                  <span className="text-primary">{t('hero.titleHighlight')}</span>
+                  <span className="bg-gradient-to-r from-orange-400 via-orange-500 to-yellow-500 bg-clip-text text-transparent">{t('hero.titleHighlight')}</span>
                 </h1>
-                <p className="text-xl text-muted-foreground mb-8 leading-relaxed max-w-lg">
+                <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-slate-300 mb-8 md:mb-10 leading-relaxed max-w-lg mx-auto lg:mx-0">
                   {t('hero.subtitle')}
                 </p>
                 
-                <div className="flex flex-col sm:flex-row gap-4 max-w-md">
-                  <Link href="/auth" className="w-full">
-                    <Button size="lg" className="h-14 px-8 text-lg font-bold uppercase w-full bg-green-600 hover:bg-green-700 shadow-lg" data-testid="button-get-started-hero">
-                      {t('hero.cta')} →
-                    </Button>
+                <div className="flex flex-col gap-4 max-w-sm mx-auto lg:mx-0">
+                  <Link href="/auth" className="w-full group">
+                    <motion.div
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
+                    >
+                      <Button size="lg" className="h-14 md:h-16 px-6 md:px-10 text-base md:text-xl font-black uppercase w-full bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-400 hover:to-orange-500 shadow-[0_0_40px_rgba(249,115,22,0.4)] hover:shadow-[0_0_60px_rgba(249,115,22,0.6)] border-0 transition-all duration-300" data-testid="button-get-started-hero">
+                        {t('hero.cta')} →
+                      </Button>
+                    </motion.div>
                   </Link>
                 </div>
-                <p className="mt-4 text-sm text-muted-foreground flex items-center gap-2">
-                  <CheckCircle className="h-4 w-4 text-green-500" /> {t('hero.ctaSubtext')}
+                <p className="mt-4 md:mt-6 text-sm md:text-base text-slate-400 flex items-center justify-center lg:justify-start gap-2">
+                  <CheckCircle className="h-4 w-4 md:h-5 md:w-5 text-green-400" /> {t('hero.ctaSubtext')}
                 </p>
-                <p className="mt-2 text-sm font-semibold text-orange-600 flex items-center gap-2 animate-pulse">
-                  <Clock className="h-4 w-4" /> {t('hero.urgency')}
-                </p>
+                <motion.p 
+                  className="mt-2 md:mt-3 text-sm md:text-base font-bold text-orange-400 flex items-center justify-center lg:justify-start gap-2"
+                  animate={{ opacity: [1, 0.6, 1] }}
+                  transition={{ duration: 1.5, repeat: Infinity }}
+                >
+                  <Clock className="h-4 w-4 md:h-5 md:w-5" /> {t('hero.urgency')}
+                </motion.p>
               </motion.div>
               
               <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8, delay: 0.2 }}
-                className="relative"
+                initial={{ opacity: 0, x: 40, rotateY: -10 }}
+                animate={{ opacity: 1, x: 0, rotateY: 0 }}
+                transition={{ duration: 1, delay: 0.3 }}
+                className="relative perspective-1000"
               >
-                <div className="absolute -inset-4 bg-gradient-to-r from-primary/20 to-secondary/20 rounded-2xl blur-2xl opacity-50"></div>
-                <video 
-                  src="https://content.dashtoon.ai/frameo-merged-videos/projects/PROJveRQO4fvFvXtsBX2/final_merged_d1cf4a3b.mp4"
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  controls
-                  className="relative rounded-lg shadow-2xl border border-border w-full transform hover:scale-[1.01] transition-transform duration-500"
-                />
+                <div className="absolute -inset-8 bg-gradient-to-r from-orange-500/40 to-blue-500/40 rounded-3xl blur-3xl opacity-60"></div>
+                <div className="relative bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-sm rounded-2xl p-2 border border-white/20 shadow-2xl">
+                  <video 
+                    src="https://content.dashtoon.ai/frameo-merged-videos/projects/PROJveRQO4fvFvXtsBX2/final_merged_d1cf4a3b.mp4"
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    controls
+                    className="rounded-xl w-full"
+                  />
+                </div>
                 
-                {/* Floating Badge - Hidden on mobile, visible on larger screens */}
+                {/* Floating Badge */}
                 <motion.div 
-                  initial={{ y: 20, opacity: 0 }}
+                  initial={{ y: 30, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
-                  transition={{ delay: 1, duration: 0.5 }}
-                  className="hidden sm:flex absolute -bottom-6 -left-6 bg-white dark:bg-slate-800 p-4 rounded-lg shadow-xl border border-border items-center gap-3"
+                  transition={{ delay: 1.2, duration: 0.6 }}
+                  className="hidden sm:flex absolute -bottom-8 -left-8 bg-white/95 backdrop-blur-sm p-5 rounded-xl shadow-2xl border border-slate-200 items-center gap-4"
                 >
-                  <div className="bg-green-100 dark:bg-green-900/30 p-2 rounded-full">
-                    <CheckCircle className="h-6 w-6 text-green-600" />
+                  <div className="bg-gradient-to-br from-green-400 to-green-600 p-3 rounded-full shadow-lg">
+                    <CheckCircle className="h-6 w-6 text-white" />
                   </div>
                   <div>
-                    <p className="font-bold text-sm">Sent Monday, 6:00 AM</p>
-                    <p className="text-xs text-muted-foreground">To: owner@constructionsite.com</p>
+                    <p className="font-bold text-slate-900">Sent Monday, 6:00 AM</p>
+                    <p className="text-sm text-slate-500">To: owner@constructionsite.com</p>
+                  </div>
+                </motion.div>
+
+                {/* Stats floating card */}
+                <motion.div 
+                  initial={{ y: -30, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{ delay: 1.4, duration: 0.6 }}
+                  className="hidden md:flex absolute -top-6 -right-6 bg-white/95 backdrop-blur-sm px-5 py-3 rounded-xl shadow-2xl border border-slate-200 items-center gap-3"
+                >
+                  <div className="flex -space-x-2">
+                    <div className="w-8 h-8 rounded-full bg-blue-500 border-2 border-white flex items-center justify-center text-white text-xs font-bold">M</div>
+                    <div className="w-8 h-8 rounded-full bg-green-500 border-2 border-white flex items-center justify-center text-white text-xs font-bold">J</div>
+                    <div className="w-8 h-8 rounded-full bg-orange-500 border-2 border-white flex items-center justify-center text-white text-xs font-bold">R</div>
+                  </div>
+                  <div>
+                    <p className="font-bold text-slate-900 text-sm">47+ Contractors</p>
+                    <p className="text-xs text-slate-500">Trust OSHA Mate</p>
                   </div>
                 </motion.div>
               </motion.div>
@@ -251,65 +301,65 @@ export default function LandingPage() {
         </section>
 
         {/* Trust Badges & Social Proof */}
-        <section className="py-8 bg-white dark:bg-slate-950 border-b">
+        <section className="py-6 md:py-8 bg-white dark:bg-slate-950 border-b">
           <div className="container mx-auto px-4">
-            <div className="flex flex-wrap justify-center items-center gap-8 md:gap-16">
-              <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
-                <Award className="h-5 w-5 text-primary" />
-                <span>Veteran-Owned Business</span>
+            <div className="grid grid-cols-2 md:flex md:flex-wrap justify-center items-center gap-4 md:gap-12">
+              <div className="flex items-center gap-2 text-xs md:text-sm font-medium text-muted-foreground">
+                <Award className="h-4 w-4 md:h-5 md:w-5 text-primary flex-shrink-0" />
+                <span>Veteran-Owned</span>
               </div>
-              <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
-                <Shield className="h-5 w-5 text-green-600" />
-                <span>256-bit SSL Secure</span>
+              <div className="flex items-center gap-2 text-xs md:text-sm font-medium text-muted-foreground">
+                <Shield className="h-4 w-4 md:h-5 md:w-5 text-green-600 flex-shrink-0" />
+                <span>SSL Secure</span>
               </div>
-              <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
-                <CheckCircle className="h-5 w-5 text-green-600" />
-                <span>30-Day Money Back Guarantee</span>
+              <div className="flex items-center gap-2 text-xs md:text-sm font-medium text-muted-foreground">
+                <CheckCircle className="h-4 w-4 md:h-5 md:w-5 text-green-600 flex-shrink-0" />
+                <span>30-Day Guarantee</span>
               </div>
-              <div className="flex items-center gap-1 text-sm font-medium text-muted-foreground">
+              <div className="flex items-center gap-1 text-xs md:text-sm font-medium text-muted-foreground">
                 <div className="flex">
-                  {[1,2,3,4,5].map(i => <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />)}
+                  {[1,2,3,4,5].map(i => <Star key={i} className="h-3 w-3 md:h-4 md:w-4 fill-yellow-400 text-yellow-400" />)}
                 </div>
-                <span className="ml-1">4.9/5 from 47 contractors</span>
+                <span className="ml-1">4.9/5 (47 reviews)</span>
               </div>
             </div>
           </div>
         </section>
 
         {/* Stats Bar */}
-        <section className="py-12 bg-primary text-primary-foreground">
+        <section className="py-8 md:py-12 bg-primary text-primary-foreground">
           <div className="container mx-auto px-4">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 text-center">
               <div>
-                <p className="text-3xl md:text-4xl font-bold">500+</p>
-                <p className="text-sm opacity-80">Safety Minutes Delivered</p>
+                <p className="text-2xl md:text-4xl font-bold">500+</p>
+                <p className="text-xs md:text-sm opacity-80">Minutes Delivered</p>
               </div>
               <div>
-                <p className="text-3xl md:text-4xl font-bold">47</p>
-                <p className="text-sm opacity-80">Happy Contractors</p>
+                <p className="text-2xl md:text-4xl font-bold">47</p>
+                <p className="text-xs md:text-sm opacity-80">Happy Contractors</p>
               </div>
               <div>
-                <p className="text-3xl md:text-4xl font-bold">$0</p>
-                <p className="text-sm opacity-80">OSHA Fines (Our Users)</p>
+                <p className="text-2xl md:text-4xl font-bold">$0</p>
+                <p className="text-xs md:text-sm opacity-80">OSHA Fines</p>
               </div>
               <div>
-                <p className="text-3xl md:text-4xl font-bold">5 min</p>
-                <p className="text-sm opacity-80">Weekly Time Investment</p>
+                <p className="text-2xl md:text-4xl font-bold">5 min</p>
+                <p className="text-xs md:text-sm opacity-80">Weekly Effort</p>
               </div>
             </div>
           </div>
         </section>
 
         {/* Quick Testimonial */}
-        <section className="py-12 bg-slate-100 dark:bg-slate-800">
+        <section className="py-10 md:py-12 bg-slate-100 dark:bg-slate-800">
           <div className="container mx-auto px-4 max-w-3xl text-center">
-            <div className="flex justify-center mb-4">
-              {[1,2,3,4,5].map(i => <Star key={i} className="h-6 w-6 fill-yellow-400 text-yellow-400" />)}
+            <div className="flex justify-center mb-3 md:mb-4">
+              {[1,2,3,4,5].map(i => <Star key={i} className="h-5 w-5 md:h-6 md:w-6 fill-yellow-400 text-yellow-400" />)}
             </div>
-            <blockquote className="text-xl md:text-2xl font-medium italic mb-4">
+            <blockquote className="text-lg md:text-2xl font-medium italic mb-3 md:mb-4 px-4">
               "Finally, something that actually makes OSHA compliance easy. Monday mornings just got a lot less stressful."
             </blockquote>
-            <p className="text-muted-foreground font-medium">— Mike R., HVAC Contractor, Texas</p>
+            <p className="text-sm md:text-base text-muted-foreground font-medium">— Mike R., HVAC Contractor, Texas</p>
           </div>
         </section>
 
