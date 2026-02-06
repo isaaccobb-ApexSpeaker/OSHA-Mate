@@ -31,6 +31,12 @@ export default function Dashboard() {
       setUser(userData.user);
       setSubscription(subData);
       setProducts(productsData.data || []);
+
+      const subStatus = subData?.subscription?.status;
+      if (!subStatus || (subStatus !== 'active' && subStatus !== 'trialing')) {
+        setLocation('/choose-plan');
+        return;
+      }
     } catch (error: any) {
       if (error.message.includes('Not authenticated')) {
         setLocation('/auth');

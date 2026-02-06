@@ -56,15 +56,15 @@ export default function VerifyEmail() {
               <div>
                 <p className="text-green-600 font-medium text-lg">{message}</p>
                 <p className="text-gray-600 mt-2">
-                  Your account is now active. You can start using OSHA Mate Minutes!
+                  Great! Now choose a plan to start receiving your weekly safety minutes.
                 </p>
               </div>
               <Button 
                 data-testid="button-go-to-dashboard"
-                onClick={() => setLocation('/dashboard')}
+                onClick={() => setLocation('/choose-plan')}
                 className="w-full bg-[#1e3a5f] hover:bg-[#152d4a]"
               >
-                Go to Dashboard
+                Choose Your Plan →
               </Button>
             </>
           )}

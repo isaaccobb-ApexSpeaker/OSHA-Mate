@@ -55,14 +55,17 @@ export async function sendVerificationEmail(to: string, verificationToken: strin
     subject: 'Verify your OSHA Mate Minutes account',
     html: `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-        <h1 style="color: #1e3a5f;">Welcome to OSHA Mate Minutes!</h1>
-        <p>Thanks for signing up. Please verify your email address to start receiving your weekly safety meeting minutes.</p>
+        <h1 style="color: #1e3a5f;">Almost There!</h1>
+        <p>Thanks for signing up. Please verify your email address to continue setting up your account.</p>
         <div style="margin: 30px 0;">
           <a href="${verificationLink}" 
              style="background-color: #1e3a5f; color: white; padding: 14px 28px; text-decoration: none; border-radius: 6px; font-weight: bold;">
             Verify Email Address
           </a>
         </div>
+        <p style="color: #666; font-size: 14px;">
+          After verifying, you'll choose your plan and start your 14-day free trial.
+        </p>
         <p style="color: #666; font-size: 14px;">
           Or copy and paste this link into your browser:<br>
           <a href="${verificationLink}">${verificationLink}</a>
@@ -79,22 +82,60 @@ export async function sendVerificationEmail(to: string, verificationToken: strin
   });
 }
 
-export async function sendWelcomeEmail(to: string) {
+export async function sendWelcomeEmail(to: string, baseUrl?: string) {
+  const siteUrl = baseUrl || 'https://oshamateminutes.com';
   const { client, fromEmail } = await getUncachableResendClient();
   
   await client.emails.send({
     from: fromEmail,
     to: to,
-    subject: 'Welcome to OSHA Mate Minutes - Your first minutes arrive Monday!',
+    subject: 'Email Verified - Choose Your Plan to Get Started',
     html: `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-        <h1 style="color: #1e3a5f;">You're All Set!</h1>
-        <p>Your email is verified and your account is active.</p>
+        <h1 style="color: #1e3a5f;">Email Verified!</h1>
+        <p>Your email address has been confirmed. You're one step away from automated OSHA compliance.</p>
+        <h2 style="color: #1e3a5f;">Next Step: Choose Your Plan</h2>
+        <p>Select a plan and start your <strong>14-day free trial</strong> to begin receiving weekly safety meeting minutes every Monday at 6 AM.</p>
+        <div style="margin: 30px 0;">
+          <a href="${siteUrl}/choose-plan" 
+             style="background-color: #f97316; color: white; padding: 14px 28px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 16px;">
+            Choose Your Plan →
+          </a>
+        </div>
+        <div style="background-color: #f5f5f5; padding: 20px; border-radius: 8px; margin: 20px 0;">
+          <p style="margin: 0 0 10px 0; font-weight: bold; color: #1e3a5f;">What you'll get:</p>
+          <ul style="margin: 0; padding-left: 20px; color: #333;">
+            <li>Weekly OSHA-compliant safety meeting minutes PDF</li>
+            <li>Trade-specific topics for HVAC, roofing, landscaping & more</li>
+            <li>Print, sign, file — done in 5 minutes</li>
+            <li>14-day free trial, cancel anytime</li>
+          </ul>
+        </div>
+        <hr style="border: none; border-top: 1px solid #eee; margin: 30px 0;">
+        <p style="color: #999; font-size: 12px;">
+          Questions? Reply to this email or contact support@oshamateminutes.com
+        </p>
+      </div>
+    `
+  });
+}
+
+export async function sendSubscriptionActiveEmail(to: string) {
+  const { client, fromEmail } = await getUncachableResendClient();
+  
+  await client.emails.send({
+    from: fromEmail,
+    to: to,
+    subject: 'You\'re All Set! Your First Safety Minutes Arrive Monday',
+    html: `
+      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+        <h1 style="color: #1e3a5f;">You're All Set! 🎉</h1>
+        <p>Your subscription is active and your account is fully set up.</p>
         <h2 style="color: #1e3a5f;">What happens next?</h2>
         <ul>
-          <li><strong>Every Monday at 6:00 AM</strong> - You'll receive your OSHA-compliant safety meeting minutes PDF</li>
-          <li><strong>Print, sign, file</strong> - Done in 5 minutes</li>
-          <li><strong>Stay compliant</strong> - We handle the topics, you handle the work</li>
+          <li><strong>Every Monday at 6:00 AM</strong> — You'll receive your OSHA-compliant safety meeting minutes PDF</li>
+          <li><strong>Print, sign, file</strong> — Done in 5 minutes</li>
+          <li><strong>Stay compliant</strong> — We handle the topics, you handle the work</li>
         </ul>
         <p>Your first safety minutes will arrive this coming Monday morning.</p>
         <hr style="border: none; border-top: 1px solid #eee; margin: 30px 0;">

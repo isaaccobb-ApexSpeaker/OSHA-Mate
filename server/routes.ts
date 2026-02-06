@@ -142,7 +142,8 @@ export async function registerRoutes(
 
       // Send welcome email
       try {
-        await sendWelcomeEmail(user.email);
+        const baseUrl = `${req.protocol}://${req.get('host')}`;
+        await sendWelcomeEmail(user.email, baseUrl);
       } catch (emailError) {
         console.error('Failed to send welcome email:', emailError);
       }
@@ -206,6 +207,10 @@ export async function registerRoutes(
     try {
       const user = req.user;
       const { priceId, planType } = req.body;
+
+      if (!user.emailVerified) {
+        return res.status(403).json({ error: 'Please verify your email before subscribing. Check your inbox for the verification link.' });
+      }
 
       if (!priceId || !planType) {
         return res.status(400).json({ error: 'priceId and planType required' });

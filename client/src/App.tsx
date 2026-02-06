@@ -7,6 +7,7 @@ import NotFound from "@/pages/not-found";
 import LandingPage from "@/pages/landing-page";
 import Dashboard from "@/pages/dashboard";
 import AuthPage from "@/pages/auth-page";
+import ChoosePlan from "@/pages/choose-plan";
 import TermsOfService from "@/pages/terms-of-service";
 import PrivacyPolicy from "@/pages/privacy-policy";
 import VerifyEmail from "@/pages/verify-email";
@@ -24,6 +25,7 @@ function Router() {
       <Route path="/" component={LandingPage} />
       <Route path="/auth" component={AuthPage} />
       <Route path="/dashboard" component={Dashboard} />
+      <Route path="/choose-plan" component={ChoosePlan} />
       <Route path="/verify-email" component={VerifyEmail} />
       <Route path="/thank-you" component={ThankYou} />
       <Route path="/blog" component={BlogIndex} />

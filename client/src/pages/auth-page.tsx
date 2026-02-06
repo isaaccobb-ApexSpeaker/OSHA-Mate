@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Loader2 } from "lucide-react";
 import logoImage from "@assets/3416FCD8-9100-4575-8C62-54DAB94F5BC2_1767122133571.png";
-import { signup, login } from "@/lib/api";
+import { signup, login, getSubscription } from "@/lib/api";
 import { useToast } from "@/hooks/use-toast";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
@@ -52,13 +52,19 @@ export default function AuthPage() {
 
     try {
       if (isLogin) {
-        await login(formData.email, formData.password);
+        const result = await login(formData.email, formData.password);
         toast({ title: "Welcome back!" });
+        const subCheck = await getSubscription().catch(() => null);
+        if (subCheck?.subscription?.status === 'active' || subCheck?.subscription?.status === 'trialing') {
+          setLocation("/dashboard");
+        } else {
+          setLocation("/choose-plan");
+        }
       } else {
         await signup(formData.email, formData.password, formData.companyName);
-        toast({ title: "Account created successfully!" });
+        toast({ title: "Account created! Check your email to verify." });
+        setLocation("/choose-plan");
       }
-      setLocation("/dashboard");
     } catch (error: any) {
       toast({
         title: "Error",
