@@ -338,11 +338,11 @@ export async function registerRoutes(
     try {
       const { code } = req.body;
       
-      if (code !== 'OSHAVIP2025') {
+      const user = req.user;
+
+      if (user.email !== 'isaaccobb@gmail.com' || code !== 'OSHAVIP2025') {
         return res.status(400).json({ error: 'Invalid bypass code' });
       }
-
-      const user = req.user;
 
       if (!user.emailVerified) {
         await storage.verifyEmail(user.id);
