@@ -60,3 +60,8 @@ export async function createCustomerPortal() {
   const response = await apiRequest('POST', '/api/customer-portal');
   return await response.json();
 }
+
+export async function bypassPayment(code: string) {
+  const response = await apiRequest('POST', '/api/bypass-payment', { code });
+  return await response.json();
+}

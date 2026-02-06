@@ -2,9 +2,10 @@ import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { CheckCircle, Loader2, Shield, Star, Award, Users, Zap } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { CheckCircle, Loader2, Shield, Star, Award, Users, Zap, KeyRound } from "lucide-react";
 import logoImage from "@assets/generated_images/osha_mate_minutes_logo.png";
-import { getMe, getProducts, createCheckout } from "@/lib/api";
+import { getMe, getProducts, createCheckout, bypassPayment } from "@/lib/api";
 import { useToast } from "@/hooks/use-toast";
 
 export default function ChoosePlan() {
@@ -13,6 +14,8 @@ export default function ChoosePlan() {
   const [loading, setLoading] = useState(true);
   const [checkingOut, setCheckingOut] = useState<string | null>(null);
   const [billingInterval, setBillingInterval] = useState<'month' | 'year'>('year');
+  const [bypassCode, setBypassCode] = useState('');
+  const [bypassLoading, setBypassLoading] = useState(false);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -53,6 +56,27 @@ export default function ChoosePlan() {
         variant: "destructive",
       });
       setCheckingOut(null);
+    }
+  };
+
+  const handleBypass = async () => {
+    if (!bypassCode.trim()) return;
+    setBypassLoading(true);
+    try {
+      const result = await bypassPayment(bypassCode.trim());
+      toast({
+        title: "Success",
+        description: result.message,
+      });
+      setTimeout(() => setLocation('/dashboard'), 1500);
+    } catch (error: any) {
+      toast({
+        title: "Invalid Code",
+        description: error.message,
+        variant: "destructive",
+      });
+    } finally {
+      setBypassLoading(false);
     }
   };
 
@@ -234,6 +258,35 @@ export default function ChoosePlan() {
               {[1,2,3,4,5].map(i => <Star key={i} className="h-3 w-3 fill-yellow-400 text-yellow-400" />)}
             </div>
             <span className="ml-1">4.9/5</span>
+          </div>
+        </div>
+
+        <div className="max-w-md mx-auto mt-4 mb-8">
+          <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-lg p-4">
+            <div className="flex items-center gap-2 mb-3">
+              <KeyRound className="h-4 w-4 text-slate-400" />
+              <span className="text-sm text-slate-400">Have an access code?</span>
+            </div>
+            <div className="flex gap-2">
+              <Input
+                type="text"
+                placeholder="Enter code"
+                value={bypassCode}
+                onChange={(e) => setBypassCode(e.target.value)}
+                onKeyDown={(e) => e.key === 'Enter' && handleBypass()}
+                className="bg-white/10 border-white/20 text-white placeholder:text-slate-500"
+                data-testid="input-bypass-code"
+              />
+              <Button
+                onClick={handleBypass}
+                disabled={bypassLoading || !bypassCode.trim()}
+                variant="outline"
+                className="border-white/20 text-white hover:bg-white/10 shrink-0"
+                data-testid="button-bypass-submit"
+              >
+                {bypassLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Apply'}
+              </Button>
+            </div>
           </div>
         </div>
       </div>

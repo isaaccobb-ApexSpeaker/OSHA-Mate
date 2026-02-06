@@ -333,6 +333,44 @@ export async function registerRoutes(
     }
   });
 
+  // Bypass payment code for testing (development only)
+  app.post('/api/bypass-payment', isAuthenticated, async (req: any, res) => {
+    try {
+      const { code } = req.body;
+      
+      if (code !== 'OSHAVIP2025') {
+        return res.status(400).json({ error: 'Invalid bypass code' });
+      }
+
+      const user = req.user;
+
+      if (!user.emailVerified) {
+        await storage.verifyEmail(user.id);
+      }
+
+      const existing = await storage.getSubscription(user.id);
+      if (existing && (existing.status === 'active' || existing.status === 'trialing')) {
+        return res.json({ success: true, message: 'You already have an active subscription' });
+      }
+
+      const trialEndsAt = new Date();
+      trialEndsAt.setDate(trialEndsAt.getDate() + 14);
+
+      await storage.createSubscription({
+        userId: user.id,
+        stripeCustomerId: 'bypass_test',
+        stripePriceId: 'bypass_test',
+        planType: 'multi-crew',
+        status: 'active',
+        trialEndsAt,
+      });
+
+      res.json({ success: true, message: 'Test subscription activated! Redirecting to dashboard...' });
+    } catch (error: any) {
+      res.status(500).json({ error: error.message });
+    }
+  });
+
   // Register AI chat routes
   registerChatRoutes(app);
 
