@@ -340,7 +340,7 @@ export async function registerRoutes(
       
       const user = req.user;
 
-      if (user.email !== 'isaaccobb@gmail.com' || code !== 'OSHAVIP2025') {
+      if (user.email !== 'isaaccobb70@gmail.com' || code !== 'OSHAVIP2025') {
         return res.status(400).json({ error: 'Invalid bypass code' });
       }
 
