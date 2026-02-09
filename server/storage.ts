@@ -131,7 +131,7 @@ export class DatabaseStorage implements IStorage {
       .select()
       .from(safetyMinutes)
       .where(eq(safetyMinutes.userId, userId))
-      .orderBy(safetyMinutes.weekOf)
+      .orderBy(sql`${safetyMinutes.weekOf} DESC`)
       .limit(limit);
   }
 

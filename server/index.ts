@@ -11,6 +11,7 @@ import { Strategy as LocalStrategy } from "passport-local";
 import { storage } from "./storage";
 import bcrypt from "bcryptjs";
 import { startRenewalReminderScheduler } from "./renewalReminders";
+import { startWeeklyScheduler } from "./weeklyScheduler";
 
 const app = express();
 const httpServer = createServer(app);
@@ -217,6 +218,10 @@ async function initStripe() {
       // Start renewal reminder scheduler
       startRenewalReminderScheduler();
       log('Renewal reminder scheduler started', 'scheduler');
+
+      // Start weekly safety minutes scheduler
+      startWeeklyScheduler();
+      log('Weekly safety minutes scheduler started', 'scheduler');
     },
   );
 })();

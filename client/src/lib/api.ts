@@ -65,3 +65,14 @@ export async function bypassPayment(code: string) {
   const response = await apiRequest('POST', '/api/bypass-payment', { code });
   return await response.json();
 }
+
+export async function getSafetyMinutes(limit?: number) {
+  const url = limit ? `/api/safety-minutes?limit=${limit}` : '/api/safety-minutes';
+  const response = await apiRequest('GET', url);
+  return await response.json();
+}
+
+export async function sendMinutesNow() {
+  const response = await apiRequest('POST', '/api/send-minutes-now');
+  return await response.json();
+}

@@ -9,6 +9,7 @@ import crypto from "crypto";
 import { insertUserSchema } from "@shared/schema";
 import { fromZodError } from "zod-validation-error";
 import { registerChatRoutes } from "./replit_integrations/chat/routes";
+import { sendMinutesNow, processWeeklyMinutes } from "./weeklyScheduler";
 
 // Middleware to check if user is authenticated
 function isAuthenticated(req: any, res: any, next: any) {
@@ -328,6 +329,39 @@ export async function registerRoutes(
       );
 
       res.json({ url: session.url });
+    } catch (error: any) {
+      res.status(500).json({ error: error.message });
+    }
+  });
+
+  // Get past safety minutes for the authenticated user
+  app.get('/api/safety-minutes', isAuthenticated, async (req: any, res) => {
+    try {
+      const user = req.user;
+      const limit = parseInt(req.query.limit as string) || 20;
+      const minutes = await storage.getSafetyMinutes(user.id, limit);
+      res.json({ minutes });
+    } catch (error: any) {
+      res.status(500).json({ error: error.message });
+    }
+  });
+
+  // Send safety minutes immediately (for testing or on-demand)
+  app.post('/api/send-minutes-now', isAuthenticated, async (req: any, res) => {
+    try {
+      const user = req.user;
+      
+      if (user.email !== 'isaaccobb70@gmail.com') {
+        return res.status(403).json({ error: 'Not authorized' });
+      }
+
+      const success = await sendMinutesNow(user.id);
+      
+      if (success) {
+        res.json({ success: true, message: 'Safety minutes generated and sent to your email!' });
+      } else {
+        res.status(500).json({ error: 'Failed to generate or send minutes. Check server logs.' });
+      }
     } catch (error: any) {
       res.status(500).json({ error: error.message });
     }
