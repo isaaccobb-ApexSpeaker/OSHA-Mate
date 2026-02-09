@@ -82,6 +82,7 @@ export async function generatePDF(content: string, topic: string, companyName?: 
     const doc = new PDFDocument({
       size: 'LETTER',
       margins: { top: 60, bottom: 60, left: 60, right: 60 },
+      bufferPages: true,
       info: {
         Title: `Safety Meeting Minutes - ${topic}`,
         Author: 'OSHA Mate Minutes',
